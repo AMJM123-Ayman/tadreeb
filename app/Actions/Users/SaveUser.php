@@ -3,6 +3,7 @@
 namespace App\Actions\Users;
 
 use App\Models\User;
+use App\Support\Audit;
 use Illuminate\Support\Facades\DB;
 
 class SaveUser
@@ -31,8 +32,19 @@ class SaveUser
 
             $user->save();
 
+            $oldRole = $user->getRoleNames()->first();
+            $oldPermissions = $user->getDirectPermissions()->pluck('name')->sort()->values()->all();
+            $newPermissions = collect($data['permissions'])->sort()->values()->all();
+
             $user->syncRoles([$data['role']]);
             $user->syncPermissions($data['permissions']);
+
+            if ($oldRole !== $data['role'] || $oldPermissions !== $newPermissions) {
+                Audit::record('permissions_changed', $user,
+                    ['role' => $oldRole, 'permissions' => $oldPermissions],
+                    ['role' => $data['role'], 'permissions' => $newPermissions],
+                );
+            }
 
             return $user;
         });

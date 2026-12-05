@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Actions\Fortify\ResetUserPassword;
 use App\Models\User;
+use App\Support\Audit;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -61,6 +62,8 @@ class FortifyServiceProvider extends ServiceProvider
             }
 
             if (! $user->is_active) {
+                Audit::record('login_blocked', $user, new: ['email' => $user->email], userId: $user->id);
+
                 throw ValidationException::withMessages([
                     Fortify::username() => __('This account is disabled. Ask an administrator to enable it.'),
                 ]);

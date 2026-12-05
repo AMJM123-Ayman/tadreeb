@@ -120,5 +120,21 @@
     "Showing": "عرض",
     "to": "إلى",
     "of": "من",
-    "results": "نتيجة"
+    "results": "نتيجة",
+    "Audit log": "سجل العمليات",
+    "Who changed what, and when. Rows here cannot be edited or deleted.": "من غيّر ماذا ومتى. لا يمكن تعديل أو حذف أي سطر هنا.",
+    "User": "المستخدم",
+    "Everyone": "الكل",
+    "Record type": "نوع السجل",
+    "All types": "كل الأنواع",
+    "From": "من تاريخ",
+    "To": "إلى تاريخ",
+    "Clear filters": "مسح الفلاتر",
+    "Time": "الوقت",
+    "Action": "العملية",
+    "Record": "السجل",
+    "Changes": "التغييرات",
+    "IP": "عنوان IP",
+    "System": "النظام",
+    "Nothing recorded for these filters.": "لا توجد عمليات مطابقة لهذه الفلاتر."
 }
