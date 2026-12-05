@@ -13,6 +13,9 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
+                bunny('IBM Plex Sans Arabic', {
+                    weights: [400, 500, 600],
+                }),
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
