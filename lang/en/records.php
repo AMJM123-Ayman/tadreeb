@@ -5,4 +5,5 @@ return [
     'Setting' => 'Setting',
     'Room' => 'Room',
     'Trainer' => 'Trainer',
+    'Course' => 'Course',
 ];

@@ -5,4 +5,5 @@ return [
     'Setting' => 'إعداد',
     'Room' => 'قاعة',
     'Trainer' => 'مدرب',
+    'Course' => 'دورة',
 ];

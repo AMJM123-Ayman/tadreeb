@@ -3,6 +3,8 @@
 use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\LocaleController;
 use App\Livewire\Audit\AuditIndex;
+use App\Livewire\Courses\CourseForm;
+use App\Livewire\Courses\CourseIndex;
 use App\Livewire\Rooms\RoomForm;
 use App\Livewire\Rooms\RoomIndex;
 use App\Livewire\Settings\InstituteSettings;
@@ -18,6 +20,10 @@ Route::middleware(['auth'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
     Route::post('locale', [LocaleController::class, 'update'])->name('locale.update');
     Route::get('branding/logo', [BrandingController::class, 'logo'])->name('branding.logo');
+
+    Route::livewire('courses', CourseIndex::class)->name('courses.index');
+    Route::livewire('courses/create', CourseForm::class)->name('courses.create');
+    Route::livewire('courses/{course}/edit', CourseForm::class)->name('courses.edit');
 
     Route::livewire('rooms', RoomIndex::class)->name('rooms.index');
     Route::livewire('rooms/create', RoomForm::class)->name('rooms.create');
