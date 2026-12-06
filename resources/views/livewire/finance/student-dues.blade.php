@@ -34,11 +34,11 @@
 
                 @if ($due)
                     <div class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-5">
-                        <div><div class="text-zinc-500">{{ __('Fee') }}</div><div class="tabular-nums">{{ App\Support\Money::format($due->amount) }}</div></div>
-                        <div><div class="text-zinc-500">{{ __('Discount') }}</div><div class="tabular-nums">{{ App\Support\Money::format($due->discount) }}</div></div>
-                        <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums">{{ App\Support\Money::format($due->net_amount) }}</div></div>
-                        <div><div class="text-zinc-500">{{ __('Paid') }}</div><div class="tabular-nums">{{ App\Support\Money::format($due->paid()) }}</div></div>
-                        <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-semibold tabular-nums">{{ App\Support\Money::format($due->balance()) }}</div></div>
+                        <div><div class="text-zinc-500">{{ __('Fee') }}</div><div class="tabular-nums"><x-money :value="$due->amount" /></div></div>
+                        <div><div class="text-zinc-500">{{ __('Discount') }}</div><div class="tabular-nums"><x-money :value="$due->discount" /></div></div>
+                        <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums"><x-money :value="$due->net_amount" /></div></div>
+                        <div><div class="text-zinc-500">{{ __('Paid') }}</div><div class="tabular-nums"><x-money :value="$due->paid()" /></div></div>
+                        <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-semibold tabular-nums"><x-money :value="$due->balance()" /></div></div>
                     </div>
 
                     <flux:table>
@@ -54,8 +54,8 @@
                                 <flux:table.row :key="'i-'.$row['installment']->id">
                                     <flux:table.cell class="tabular-nums">{{ $row['installment']->sequence }}</flux:table.cell>
                                     <flux:table.cell class="tabular-nums">{{ $row['installment']->due_on->toDateString() }}</flux:table.cell>
-                                    <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($row['installment']->amount) }}</flux:table.cell>
-                                    <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($row['paid']) }}</flux:table.cell>
+                                    <flux:table.cell align="end" class="tabular-nums"><x-money :value="$row['installment']->amount" /></flux:table.cell>
+                                    <flux:table.cell align="end" class="tabular-nums"><x-money :value="$row['paid']" /></flux:table.cell>
                                     <flux:table.cell>
                                         <flux:badge size="sm" :color="['paid' => 'green', 'partial' => 'amber', 'overdue' => 'red', 'open' => 'zinc'][$row['state']]">{{ __('installment_state.'.$row['state']) }}</flux:badge>
                                     </flux:table.cell>
@@ -81,7 +81,7 @@
                                         <flux:table.cell dir="ltr" class="text-start tabular-nums">{{ $receipt->number }}</flux:table.cell>
                                         <flux:table.cell class="tabular-nums">{{ $receipt->paid_on->toDateString() }}</flux:table.cell>
                                         <flux:table.cell>{{ $receipt->method->label() }}</flux:table.cell>
-                                        <flux:table.cell align="end" @class(['tabular-nums', 'line-through' => $receipt->isCancelled()])>{{ App\Support\Money::format($receipt->amount) }}</flux:table.cell>
+                                        <flux:table.cell align="end" @class(['tabular-nums', 'line-through' => $receipt->isCancelled()])><x-money :value="$receipt->amount" /></flux:table.cell>
                                         <flux:table.cell>{{ $receipt->receiver?->name }}</flux:table.cell>
                                         <flux:table.cell class="text-end">
                                             <div class="flex items-center justify-end gap-1">

@@ -74,10 +74,10 @@
 
                     @if ($showMoney && $enrollment->due)
                         <div class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                            <div><div class="text-zinc-500">{{ __('Fee') }}</div><div class="tabular-nums">{{ App\Support\Money::format($enrollment->due->amount) }}</div></div>
-                            <div><div class="text-zinc-500">{{ __('Discount') }}</div><div class="tabular-nums">{{ App\Support\Money::format($enrollment->due->discount) }}</div></div>
-                            <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums">{{ App\Support\Money::format($enrollment->due->net_amount) }}</div></div>
-                            <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-medium tabular-nums">{{ App\Support\Money::format($enrollment->due->balance()) }}</div></div>
+                            <div><div class="text-zinc-500">{{ __('Fee') }}</div><div class="tabular-nums"><x-money :value="$enrollment->due->amount" /></div></div>
+                            <div><div class="text-zinc-500">{{ __('Discount') }}</div><div class="tabular-nums"><x-money :value="$enrollment->due->discount" /></div></div>
+                            <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums"><x-money :value="$enrollment->due->net_amount" /></div></div>
+                            <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-medium tabular-nums"><x-money :value="$enrollment->due->balance()" /></div></div>
                         </div>
 
                         <flux:table>
@@ -91,7 +91,7 @@
                                     <flux:table.row :key="'inst-'.$installment->id">
                                         <flux:table.cell class="tabular-nums">{{ $installment->sequence }}</flux:table.cell>
                                         <flux:table.cell class="tabular-nums">{{ $installment->due_on->toDateString() }}</flux:table.cell>
-                                        <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($installment->amount) }}</flux:table.cell>
+                                        <flux:table.cell align="end" class="tabular-nums"><x-money :value="$installment->amount" /></flux:table.cell>
                                     </flux:table.row>
                                 @endforeach
                             </flux:table.rows>

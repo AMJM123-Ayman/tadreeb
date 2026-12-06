@@ -118,3 +118,14 @@ it('prints the monthly report as a pdf', function () {
     $response->assertOk()->assertHeader('Content-Type', 'application/pdf');
     expect(substr($response->getContent(), 0, 4))->toBe('%PDF');
 });
+
+it('keeps the minus sign in front of a negative amount on arabic screens', function () {
+    $accountant = staff(RolePreset::Accountant);
+    $accountant->update(['locale' => 'ar']);
+    $rent = ExpenseCategory::factory()->create(['name' => 'إيجار']);
+    app(RecordExpense::class)->handle(['expense_category_id' => $rent->id, 'amount' => '200', 'payee' => 'المالك', 'paid_on' => '2027-03-01', 'note' => null], null, $accountant);
+
+    $this->actingAs($accountant)->get(route('reports.finance'))
+        ->assertOk()
+        ->assertSee('<span dir="ltr">-200.00 EGP</span>', false);
+});

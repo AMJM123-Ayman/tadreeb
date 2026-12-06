@@ -7,9 +7,9 @@
     </div>
 
     <div class="mb-6 grid grid-cols-3 gap-3 rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-700">
-        <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums">{{ App\Support\Money::format($due->net_amount) }}</div></div>
-        <div><div class="text-zinc-500">{{ __('Paid') }}</div><div class="tabular-nums">{{ App\Support\Money::format($due->paid()) }}</div></div>
-        <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-semibold tabular-nums">{{ App\Support\Money::format($due->balance()) }}</div></div>
+        <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums"><x-money :value="$due->net_amount" /></div></div>
+        <div><div class="text-zinc-500">{{ __('Paid') }}</div><div class="tabular-nums"><x-money :value="$due->paid()" /></div></div>
+        <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-semibold tabular-nums"><x-money :value="$due->balance()" /></div></div>
     </div>
 
     <form wire:submit="save" class="space-y-6">

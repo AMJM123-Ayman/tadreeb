@@ -1,5 +1,5 @@
 @php
-    $money = fn (string $value) => App\Support\Money::format($value);
+    $money = fn (string $value) => new Illuminate\Support\HtmlString('<span dir="ltr">'.e(App\Support\Money::format($value)).'</span>');
     $today = [
         'sessions_today' => [__('Sessions today'), fn ($v) => $v, route('attendance.today')],
         'attendance_today' => [__('Attendance today'), fn ($v) => $v === null ? '-' : $v.'%', null],

@@ -29,7 +29,7 @@
         </div>
         <div class="ms-auto text-end">
             <div class="text-sm text-zinc-500">{{ __('Total for the month') }}</div>
-            <div class="text-xl font-semibold tabular-nums">{{ App\Support\Money::format($this->monthTotal) }}</div>
+            <div class="text-xl font-semibold tabular-nums"><x-money :value="$this->monthTotal" /></div>
         </div>
     </div>
 
@@ -55,7 +55,7 @@
                             <div class="text-xs text-zinc-500">{{ $voucher->note }}</div>
                         @endif
                     </flux:table.cell>
-                    <flux:table.cell align="end" @class(['tabular-nums', 'line-through' => $voucher->isCancelled()])>{{ App\Support\Money::format($voucher->amount) }}</flux:table.cell>
+                    <flux:table.cell align="end" @class(['tabular-nums', 'line-through' => $voucher->isCancelled()])><x-money :value="$voucher->amount" /></flux:table.cell>
                     <flux:table.cell class="text-end">
                         <div class="flex items-center justify-end gap-1">
                             <flux:button size="sm" variant="ghost" icon="printer" :href="route('expenses.pdf', $voucher)" target="_blank" :aria-label="__('Print')" />

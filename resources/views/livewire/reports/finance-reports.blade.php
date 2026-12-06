@@ -17,7 +17,7 @@
         @foreach (['income' => __('Income'), 'expenses' => __('Expenses'), 'net' => __('Net')] as $key => $label)
             <div class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
                 <div class="text-sm text-zinc-500">{{ $label }}</div>
-                <div @class(['mt-1 text-2xl font-semibold tabular-nums', 'text-red-600 dark:text-red-400' => $key === 'net' && str_starts_with($summary['net'], '-')])>{{ App\Support\Money::format($summary[$key]) }}</div>
+                <div @class(['mt-1 text-2xl font-semibold tabular-nums', 'text-red-600 dark:text-red-400' => $key === 'net' && str_starts_with($summary['net'], '-')])><x-money :value="$summary[$key]" /></div>
             </div>
         @endforeach
     </div>
@@ -30,7 +30,7 @@
                     @forelse ($summary['expensesByCategory'] as $name => $total)
                         <flux:table.row :key="'cat-'.$loop->index">
                             <flux:table.cell>{{ $name }}</flux:table.cell>
-                            <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($total) }}</flux:table.cell>
+                            <flux:table.cell align="end" class="tabular-nums"><x-money :value="$total" /></flux:table.cell>
                         </flux:table.row>
                     @empty
                         <flux:table.row><flux:table.cell>{{ __('No expenses in this month.') }}</flux:table.cell></flux:table.row>
@@ -46,7 +46,7 @@
                     @forelse ($perCourse as $row)
                         <flux:table.row :key="'course-'.$row['course']->id">
                             <flux:table.cell>{{ $row['course']->localName('title') }}</flux:table.cell>
-                            <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($row['collected']) }}</flux:table.cell>
+                            <flux:table.cell align="end" class="tabular-nums"><x-money :value="$row['collected']" /></flux:table.cell>
                         </flux:table.row>
                     @empty
                         <flux:table.row><flux:table.cell>{{ __('Nothing collected in this month.') }}</flux:table.cell></flux:table.row>
@@ -78,10 +78,10 @@
                         <div class="text-xs text-zinc-500 tabular-nums" dir="ltr">{{ $due->enrollment->student->phone }}</div>
                     </flux:table.cell>
                     <flux:table.cell>{{ $due->enrollment->course->localName('title') }}</flux:table.cell>
-                    <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($due->net_amount) }}</flux:table.cell>
-                    <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($due->paid_total) }}</flux:table.cell>
-                    <flux:table.cell align="end" class="tabular-nums font-medium">{{ App\Support\Money::format($due->balance_amount) }}</flux:table.cell>
-                    <flux:table.cell align="end" @class(['tabular-nums', 'text-red-600 dark:text-red-400' => App\Support\Money::toMinor($due->overdue_amount) > 0])>{{ App\Support\Money::format($due->overdue_amount) }}</flux:table.cell>
+                    <flux:table.cell align="end" class="tabular-nums"><x-money :value="$due->net_amount" /></flux:table.cell>
+                    <flux:table.cell align="end" class="tabular-nums"><x-money :value="$due->paid_total" /></flux:table.cell>
+                    <flux:table.cell align="end" class="tabular-nums font-medium"><x-money :value="$due->balance_amount" /></flux:table.cell>
+                    <flux:table.cell align="end" @class(['tabular-nums', 'text-red-600 dark:text-red-400' => App\Support\Money::toMinor($due->overdue_amount) > 0])><x-money :value="$due->overdue_amount" /></flux:table.cell>
                 </flux:table.row>
             @empty
                 <flux:table.row>
