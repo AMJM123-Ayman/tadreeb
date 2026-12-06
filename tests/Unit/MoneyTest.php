@@ -25,6 +25,6 @@ it('refuses text that is not an amount', function () {
 })->throws(InvalidArgumentException::class);
 
 it('formats with thousands and the currency code', function () {
-    expect(Money::format('4321'))->toBe('4,321.00 EGP')
+    expect(Money::format('4321', 'EGP'))->toBe('4,321.00 EGP')
         ->and(Money::format('1234567.5', 'SAR'))->toBe('1,234,567.50 SAR');
 });
