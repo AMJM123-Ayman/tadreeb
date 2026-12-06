@@ -23,6 +23,9 @@
                             <flux:sidebar.item icon="book-open" :href="route('courses.index')" :current="request()->routeIs('courses.*')" wire:navigate>
                                 {{ __('Courses') }}
                             </flux:sidebar.item>
+                            <flux:sidebar.item icon="calendar-days" :href="route('schedule.week')" :current="request()->routeIs('schedule.*')" wire:navigate>
+                                {{ __('Weekly schedule') }}
+                            </flux:sidebar.item>
                         @endcan
                         @can('viewAny', App\Models\Room::class)
                             <flux:sidebar.item icon="building-library" :href="route('rooms.index')" :current="request()->routeIs('rooms.*')" wire:navigate>

@@ -14,4 +14,6 @@ return [
     'voucher_cancelled' => 'Voucher cancelled',
     'certificate_override' => 'Certificate override',
     'demo_reset' => 'Demo reset',
+    'session_moved' => 'Session moved',
+    'session_cancelled' => 'Session cancelled',
 ];

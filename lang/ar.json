@@ -212,5 +212,20 @@
     "end time": "وقت النهاية",
     "This clashes with \":course\" on :date from :from to :to.": "يتعارض مع \":course\" يوم :date من :from إلى :to.",
     "Two time slots of this course overlap on the same day.": "موعدان لنفس الدورة متداخلان في نفس اليوم.",
-    "Course saved and its sessions scheduled.": "تم حفظ الدورة وجدولة محاضراتها."
+    "Course saved and its sessions scheduled.": "تم حفظ الدورة وجدولة محاضراتها.",
+    "Weekly schedule": "الجدول الأسبوعي",
+    "Previous week": "الأسبوع السابق",
+    "This week": "هذا الأسبوع",
+    "Next week": "الأسبوع التالي",
+    "Change": "تغيير",
+    "Move or cancel this session": "نقل أو إلغاء هذه المحاضرة",
+    "Date": "التاريخ",
+    "Save the new time": "حفظ الموعد الجديد",
+    "Reason for cancelling": "سبب الإلغاء",
+    "For example: public holiday": "مثال: إجازة رسمية",
+    "Cancel this session": "إلغاء المحاضرة",
+    "Session moved.": "تم نقل المحاضرة.",
+    "Session cancelled.": "تم إلغاء المحاضرة.",
+    "This session already has attendance and cannot be changed.": "هذه المحاضرة سُجّل لها حضور ولا يمكن تغييرها.",
+    "This session already has attendance and cannot be cancelled.": "هذه المحاضرة سُجّل لها حضور ولا يمكن إلغاؤها."
 }

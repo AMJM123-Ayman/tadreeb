@@ -14,4 +14,6 @@ return [
     'voucher_cancelled' => 'إلغاء إيصال',
     'certificate_override' => 'شهادة باستثناء',
     'demo_reset' => 'إعادة بيانات العرض',
+    'session_moved' => 'نقل محاضرة',
+    'session_cancelled' => 'إلغاء محاضرة',
 ];
