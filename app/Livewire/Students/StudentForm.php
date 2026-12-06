@@ -5,6 +5,7 @@ namespace App\Livewire\Students;
 use App\Models\Student;
 use App\Support\Phone;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -56,7 +57,7 @@ class StudentForm extends Component
             : $this->authorize('create', Student::class);
 
         $this->name = trim($this->name);
-        $this->phone = Phone::normalize($this->phone) ?? '';
+        $this->phone = Phone::normalize($this->phone);
 
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:150'],
@@ -81,7 +82,7 @@ class StudentForm extends Component
         $this->redirectRoute('students.show', $student, navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.students.student-form')
             ->title($this->student ? __('Edit student') : __('New student'));

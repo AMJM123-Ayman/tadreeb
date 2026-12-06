@@ -5,6 +5,7 @@ namespace App\Livewire\Certificates;
 use App\Models\Setting;
 use App\Support\Settings;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -69,7 +70,7 @@ class CertificateTemplateSettings extends Component
         Flux::toast(text: __('Background removed.'));
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.certificates.certificate-template-settings', [
             'hasBackground' => Settings::get('certificate.background_path') !== null,

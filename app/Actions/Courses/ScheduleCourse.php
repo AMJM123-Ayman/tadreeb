@@ -12,6 +12,7 @@ use App\Support\Scheduling\ClashFinder;
 use App\Support\Scheduling\SessionPlanner;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
 
 class ScheduleCourse
 {
@@ -28,6 +29,7 @@ class ScheduleCourse
      * @param  array{title: string, title_en: ?string, type: string, status: string, room_id: int, trainer_id: int, fee: string, max_seats: int, starts_on: string, ends_on: string, slots: list<array{weekday: int, starts_at: string, ends_at: string}>}  $data
      *
      * @throws ScheduleClash
+     * @throws InvalidArgumentException when two slots overlap
      */
     public function handle(array $data, ?Course $course = null): Course
     {

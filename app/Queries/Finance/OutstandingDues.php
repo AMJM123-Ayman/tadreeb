@@ -20,6 +20,8 @@ class OutstandingDues
      * so a due is overdue when what was paid is less than everything that
      * fell due before today. Each row carries paid_total, balance_amount and
      * overdue_amount as decimal strings.
+     *
+     * @return LengthAwarePaginator<int, Due>
      */
     public static function get(bool $overdueOnly = false, int $perPage = 25): LengthAwarePaginator
     {

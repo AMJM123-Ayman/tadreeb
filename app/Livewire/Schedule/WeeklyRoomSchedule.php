@@ -20,6 +20,10 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 use Throwable;
 
+/**
+ * @property-read CarbonImmutable $weekStart
+ * @property-read Collection<int, CourseSession> $sessions
+ */
 #[Title('Weekly schedule')]
 class WeeklyRoomSchedule extends Component
 {

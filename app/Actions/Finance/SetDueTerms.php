@@ -12,9 +12,10 @@ use InvalidArgumentException;
 class SetDueTerms
 {
     /**
-     * @param  list<array{amount: string, due_on: string}>  $installments
+     * @param  array<int, array{amount: string, due_on: string}>  $installments
      *
      * @throws DueTermsLocked
+     * @throws InvalidArgumentException
      */
     public function handle(Due $due, string $discount, array $installments): Due
     {

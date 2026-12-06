@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 class SaveUser
 {
     /**
-     * @param  array{name: string, email: string, password?: ?string, role: string, is_active: bool, locale?: string, permissions: list<string>}  $data
+     * @param  array{name: string, email: string, password?: ?string, role: string, is_active: bool, locale?: string, permissions: array<int, string>}  $data
      */
     public function handle(array $data, ?User $user = null): User
     {

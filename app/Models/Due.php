@@ -16,6 +16,10 @@ use Illuminate\Support\Collection;
  * @property string $amount
  * @property string $discount
  * @property string $net_amount
+ * @property string|null $paid_total
+ * @property string|null $past_due_total
+ * @property string|null $balance_amount
+ * @property string|null $overdue_amount
  */
 class Due extends Model
 {
@@ -32,11 +36,13 @@ class Due extends Model
         ];
     }
 
+    /** @return BelongsTo<Enrollment, $this> */
     public function enrollment(): BelongsTo
     {
         return $this->belongsTo(Enrollment::class);
     }
 
+    /** @return HasMany<ReceiptVoucher, $this> */
     public function receipts(): HasMany
     {
         return $this->hasMany(ReceiptVoucher::class);
@@ -82,6 +88,7 @@ class Due extends Model
         });
     }
 
+    /** @return HasMany<Installment, $this> */
     public function installments(): HasMany
     {
         return $this->hasMany(Installment::class)->orderBy('sequence');

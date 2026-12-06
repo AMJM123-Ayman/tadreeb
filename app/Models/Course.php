@@ -48,26 +48,31 @@ class Course extends Model
         ];
     }
 
+    /** @return BelongsTo<Trainer, $this> */
     public function trainer(): BelongsTo
     {
         return $this->belongsTo(Trainer::class);
     }
 
+    /** @return BelongsTo<Room, $this> */
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
     }
 
+    /** @return HasMany<CourseSlot, $this> */
     public function slots(): HasMany
     {
         return $this->hasMany(CourseSlot::class)->orderBy('weekday')->orderBy('starts_at');
     }
 
+    /** @return HasMany<CourseSession, $this> */
     public function sessions(): HasMany
     {
         return $this->hasMany(CourseSession::class);
     }
 
+    /** @return HasMany<Enrollment, $this> */
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);

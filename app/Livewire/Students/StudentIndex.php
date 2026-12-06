@@ -28,6 +28,7 @@ class StudentIndex extends Component
         $this->resetPage();
     }
 
+    /** @return LengthAwarePaginator<int, Student> */
     #[Computed]
     public function students(): LengthAwarePaginator
     {

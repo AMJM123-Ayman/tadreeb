@@ -16,11 +16,13 @@ trait Cancellable
         return $this->cancelled_at !== null;
     }
 
+    /** @param  Builder<self>  $query */
     public function scopeValid(Builder $query): void
     {
         $query->whereNull($this->qualifyColumn('cancelled_at'));
     }
 
+    /** @return BelongsTo<User, $this> */
     public function canceller(): BelongsTo
     {
         return $this->belongsTo(User::class, 'cancelled_by');

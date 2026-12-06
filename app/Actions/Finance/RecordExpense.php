@@ -20,11 +20,6 @@ class RecordExpense
 {
     private const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
 
-    /**
-     * @param  array{expense_category_id: int, amount: string, payee: string, paid_on: string, note: ?string}  $data
-     *
-     * @throws ValidationException
-     */
     private static function sniff(UploadedFile $file): ?string
     {
         $path = $file->getRealPath();
@@ -32,6 +27,11 @@ class RecordExpense
         return $path ? ((new finfo(FILEINFO_MIME_TYPE))->file($path) ?: null) : null;
     }
 
+    /**
+     * @param  array{expense_category_id: int, amount: string, payee: string, paid_on: string, note: ?string}  $data
+     *
+     * @throws ValidationException
+     */
     public function handle(array $data, ?UploadedFile $file, User $by): PaymentVoucher
     {
         // Checked here and not only in the form. The extension and the size

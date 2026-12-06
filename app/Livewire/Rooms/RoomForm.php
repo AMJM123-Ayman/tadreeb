@@ -4,6 +4,7 @@ namespace App\Livewire\Rooms;
 
 use App\Models\Room;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -59,7 +60,7 @@ class RoomForm extends Component
         $this->redirectRoute('rooms.index', navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.rooms.room-form')
             ->title($this->room ? __('Edit room') : __('New room'));

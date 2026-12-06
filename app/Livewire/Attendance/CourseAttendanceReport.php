@@ -10,6 +10,7 @@ use App\Models\Course;
 use App\Models\CourseSession;
 use App\Models\Enrollment;
 use App\Support\AttendanceRate;
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
 class CourseAttendanceReport extends Component
@@ -26,7 +27,7 @@ class CourseAttendanceReport extends Component
         $this->course = $course;
     }
 
-    public function render()
+    public function render(): View
     {
         $enrollments = Enrollment::query()
             ->with('student:id,name,name_en')

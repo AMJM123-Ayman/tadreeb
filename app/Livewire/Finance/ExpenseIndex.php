@@ -67,6 +67,7 @@ class ExpenseIndex extends Component
             ->when($this->category !== '', fn ($q) => $q->where('expense_category_id', (int) $this->category));
     }
 
+    /** @return LengthAwarePaginator<int, PaymentVoucher> */
     #[Computed]
     public function vouchers(): LengthAwarePaginator
     {

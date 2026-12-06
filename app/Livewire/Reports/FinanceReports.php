@@ -6,6 +6,7 @@ use App\Queries\Finance\CollectedPerCourse;
 use App\Queries\Finance\MonthlySummary;
 use App\Queries\Finance\OutstandingDues;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -36,7 +37,7 @@ class FinanceReports extends Component
         $this->resetPage();
     }
 
-    public function render()
+    public function render(): View
     {
         [$year, $month] = preg_match('/^(\d{4})-(0[1-9]|1[0-2])$/', $this->month, $m)
             ? [(int) $m[1], (int) $m[2]]

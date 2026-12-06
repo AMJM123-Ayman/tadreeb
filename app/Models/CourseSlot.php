@@ -24,6 +24,7 @@ class CourseSlot extends Model
         return ['weekday' => 'integer'];
     }
 
+    /** @return BelongsTo<Course, $this> */
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);

@@ -11,6 +11,10 @@ class PdfRenderer
      * Renders a Blade view to PDF bytes in the given language. mPDF picks an
      * Arabic font for Arabic runs on its own (autoLangToFont), so an Arabic
      * name inside an English page still joins and reads right to left.
+     *
+     * @param  view-string  $view
+     * @param  array<string, mixed>  $data
+     * @param  array<string, mixed>  $options
      */
     public function render(string $view, array $data, string $locale, string $orientation = 'P', array $options = []): string
     {
@@ -43,6 +47,9 @@ class PdfRenderer
 
     /**
      * The HTML that goes into the PDF, rendered with the requested locale.
+     *
+     * @param  view-string  $view
+     * @param  array<string, mixed>  $data
      */
     public function html(string $view, array $data, string $locale): string
     {

@@ -36,21 +36,25 @@ class CourseSession extends Model
         ];
     }
 
+    /** @return BelongsTo<Course, $this> */
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class)->withTrashed();
     }
 
+    /** @return BelongsTo<Room, $this> */
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
     }
 
+    /** @return BelongsTo<Trainer, $this> */
     public function trainer(): BelongsTo
     {
         return $this->belongsTo(Trainer::class);
     }
 
+    /** @return HasMany<Attendance, $this> */
     public function attendance(): HasMany
     {
         return $this->hasMany(Attendance::class);

@@ -24,8 +24,6 @@ class RecordAuthEvent
 
     public function handleLogout(Logout $event): void
     {
-        if ($event->user) {
-            Audit::record('logout', userId: $event->user->getAuthIdentifier());
-        }
+        Audit::record('logout', userId: $event->user->getAuthIdentifier());
     }
 }

@@ -5,6 +5,7 @@ namespace App\Livewire\Attendance;
 use App\Models\Enrollment;
 use App\Models\Student;
 use App\Support\AttendanceRate;
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
 class StudentAttendanceReport extends Component
@@ -18,7 +19,7 @@ class StudentAttendanceReport extends Component
         $this->student = $student;
     }
 
-    public function render()
+    public function render(): View
     {
         $courses = $this->student->enrollments()
             ->with([

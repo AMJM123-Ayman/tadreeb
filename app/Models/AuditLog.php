@@ -39,11 +39,13 @@ class AuditLog extends Model
         static::deleting(fn () => throw new LogicException('Audit rows cannot be deleted.'));
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return MorphTo<Model, $this> */
     public function auditable(): MorphTo
     {
         return $this->morphTo();

@@ -15,6 +15,7 @@ class ApplicationNote extends Model
 {
     protected $fillable = ['user_id', 'body'];
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

@@ -13,13 +13,14 @@ use App\Queries\Dashboard\UpcomingCourses;
 use App\Queries\Finance\MonthlySummary;
 use App\Queries\Finance\OutstandingDues;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Title('Dashboard')]
 class Dashboard extends Component
 {
-    public function render()
+    public function render(): View
     {
         $user = auth()->user();
         $today = CarbonImmutable::today();
@@ -54,7 +55,7 @@ class Dashboard extends Component
                     'overdue_count' => $totals['overdue_count'],
                 ];
 
-                $overdue = OutstandingDues::get(overdueOnly: true, perPage: 5)->getCollection();
+                $overdue = collect(OutstandingDues::get(overdueOnly: true, perPage: 5)->items());
             }
 
             if ($user->can('courses.view')) {

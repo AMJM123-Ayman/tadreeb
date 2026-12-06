@@ -31,26 +31,31 @@ class Enrollment extends Model
         ];
     }
 
+    /** @return BelongsTo<Student, $this> */
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class)->withTrashed();
     }
 
+    /** @return BelongsTo<Course, $this> */
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class)->withTrashed();
     }
 
+    /** @return HasMany<Attendance, $this> */
     public function attendance(): HasMany
     {
         return $this->hasMany(Attendance::class);
     }
 
+    /** @return HasOne<Certificate, $this> */
     public function certificate(): HasOne
     {
         return $this->hasOne(Certificate::class);
     }
 
+    /** @return HasOne<Due, $this> */
     public function due(): HasOne
     {
         return $this->hasOne(Due::class);

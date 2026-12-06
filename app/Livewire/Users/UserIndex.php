@@ -28,6 +28,7 @@ class UserIndex extends Component
         $this->resetPage();
     }
 
+    /** @return LengthAwarePaginator<int, User> */
     #[Computed]
     public function users(): LengthAwarePaginator
     {

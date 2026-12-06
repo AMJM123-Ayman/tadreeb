@@ -28,6 +28,7 @@ class TrainerIndex extends Component
         $this->resetPage();
     }
 
+    /** @return LengthAwarePaginator<int, Trainer> */
     #[Computed]
     public function trainers(): LengthAwarePaginator
     {

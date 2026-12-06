@@ -9,11 +9,13 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
  */
 trait HasClockTimes
 {
+    /** @return Attribute<string, string> */
     protected function startsAt(): Attribute
     {
         return Attribute::make(get: fn (?string $value) => $value === null ? null : substr($value, 0, 5));
     }
 
+    /** @return Attribute<string, string> */
     protected function endsAt(): Attribute
     {
         return Attribute::make(get: fn (?string $value) => $value === null ? null : substr($value, 0, 5));

@@ -3,17 +3,16 @@
 namespace App\Models\Concerns;
 
 use App\Support\Audit;
-use Illuminate\Database\Eloquent\Model;
 
 trait Audited
 {
     public static function bootAudited(): void
     {
-        static::created(function (Model $model) {
+        static::created(function (self $model) {
             Audit::record('created', $model, [], $model->withoutTimestampFields($model->getAttributes()));
         });
 
-        static::updated(function (Model $model) {
+        static::updated(function (self $model) {
             $new = $model->withoutTimestampFields($model->getChanges());
             $new = array_diff_key($new, array_flip(Audit::HIDDEN));
 
@@ -26,12 +25,12 @@ trait Audited
             Audit::record('updated', $model, $old, $new);
         });
 
-        static::deleted(function (Model $model) {
+        static::deleted(function (self $model) {
             Audit::record('deleted', $model, $model->withoutTimestampFields($model->getAttributes()));
         });
 
         if (method_exists(static::class, 'restored')) {
-            static::restored(fn (Model $model) => Audit::record('restored', $model));
+            static::restored(fn (self $model) => Audit::record('restored', $model));
         }
     }
 

@@ -21,6 +21,7 @@ class MoveSession
      * @param  array{date: string, starts_at: string, ends_at: string, room_id: int, trainer_id: int}  $data
      *
      * @throws ScheduleClash
+     * @throws DomainException
      */
     public function handle(CourseSession $session, array $data): CourseSession
     {

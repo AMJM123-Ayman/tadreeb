@@ -10,6 +10,7 @@ use App\Models\Course;
 use App\Models\Room;
 use App\Models\Trainer;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
@@ -40,7 +41,7 @@ class CourseForm extends Component
 
     public string $ends_on = '';
 
-    /** @var list<array{weekday: int|string, starts_at: string, ends_at: string}> */
+    /** @var array<int, array{weekday: int|string, starts_at: string, ends_at: string}> */
     public array $times = [];
 
     public function mount(?Course $course = null): void
@@ -159,7 +160,7 @@ class CourseForm extends Component
         $this->redirectRoute('courses.index', navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.courses.course-form')
             ->title($this->course ? __('Edit course') : __('New course'));

@@ -54,12 +54,12 @@ enum Permission: string
 
     public function module(): string
     {
-        return strstr($this->value, '.', true);
+        return explode('.', $this->value, 2)[0];
     }
 
     public function action(): string
     {
-        return substr(strstr($this->value, '.'), 1);
+        return explode('.', $this->value, 2)[1];
     }
 
     /**

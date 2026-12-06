@@ -32,6 +32,7 @@ class Trainer extends Model
         return ['is_active' => 'boolean'];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

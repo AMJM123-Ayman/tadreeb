@@ -8,6 +8,7 @@ use App\Exceptions\PaymentExceedsBalance;
 use App\Models\Due;
 use Carbon\CarbonImmutable;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 
@@ -54,7 +55,7 @@ class RecordPaymentForm extends Component
         $this->redirectRoute('students.dues', $this->due->enrollment->student_id, navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         $this->due->loadMissing('enrollment.student', 'enrollment.course');
 

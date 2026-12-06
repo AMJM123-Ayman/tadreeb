@@ -6,6 +6,7 @@ use App\Enums\RolePreset;
 use App\Enums\SessionStatus;
 use App\Models\CourseSession;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -63,7 +64,7 @@ class TodaySessions extends Component
             ->get();
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.attendance.today-sessions')->title(__('Attendance'));
     }

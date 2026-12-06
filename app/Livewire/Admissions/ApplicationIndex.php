@@ -49,6 +49,7 @@ class ApplicationIndex extends Component
         }
     }
 
+    /** @return LengthAwarePaginator<int, Application> */
     #[Computed]
     public function applications(): LengthAwarePaginator
     {

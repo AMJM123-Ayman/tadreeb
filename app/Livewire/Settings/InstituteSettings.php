@@ -5,6 +5,7 @@ namespace App\Livewire\Settings;
 use App\Models\Setting;
 use App\Support\Settings;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Title;
@@ -76,7 +77,7 @@ class InstituteSettings extends Component
         Flux::toast(variant: 'success', text: __('Settings saved.'));
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.settings.institute-settings', [
             'hasLogo' => Settings::get('institute.logo_path') !== null,

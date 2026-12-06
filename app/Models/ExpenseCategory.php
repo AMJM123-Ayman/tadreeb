@@ -29,6 +29,7 @@ class ExpenseCategory extends Model
         return ['is_active' => 'boolean'];
     }
 
+    /** @return HasMany<PaymentVoucher, $this> */
     public function vouchers(): HasMany
     {
         return $this->hasMany(PaymentVoucher::class);

@@ -41,21 +41,25 @@ class Student extends Model
         ];
     }
 
+    /** @return Attribute<string, string> */
     protected function phone(): Attribute
     {
         return Attribute::make(set: fn (?string $value) => Phone::normalize($value));
     }
 
+    /** @return HasMany<Enrollment, $this> */
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
     }
 
+    /** @return HasMany<ReceiptVoucher, $this> */
     public function receipts(): HasMany
     {
         return $this->hasMany(ReceiptVoucher::class);
     }
 
+    /** @return HasMany<Application, $this> */
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);

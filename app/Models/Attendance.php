@@ -29,16 +29,19 @@ class Attendance extends Model
         ];
     }
 
+    /** @return BelongsTo<CourseSession, $this> */
     public function session(): BelongsTo
     {
         return $this->belongsTo(CourseSession::class, 'course_session_id');
     }
 
+    /** @return BelongsTo<Enrollment, $this> */
     public function enrollment(): BelongsTo
     {
         return $this->belongsTo(Enrollment::class);
     }
 
+    /** @return BelongsTo<User, $this> */
     public function marker(): BelongsTo
     {
         return $this->belongsTo(User::class, 'marked_by');

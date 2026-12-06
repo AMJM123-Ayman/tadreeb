@@ -40,21 +40,25 @@ class Application extends Model
         ];
     }
 
+    /** @return Attribute<string, string> */
     protected function phone(): Attribute
     {
         return Attribute::make(set: fn (?string $value) => Phone::normalize($value));
     }
 
+    /** @return BelongsTo<Course, $this> */
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class)->withTrashed();
     }
 
+    /** @return BelongsTo<Student, $this> */
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class)->withTrashed();
     }
 
+    /** @return HasMany<ApplicationNote, $this> */
     public function notes(): HasMany
     {
         return $this->hasMany(ApplicationNote::class)->latest('id');

@@ -5,6 +5,7 @@ namespace App\Livewire\Trainers;
 use App\Models\Trainer;
 use App\Models\User;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
@@ -88,7 +89,7 @@ class TrainerForm extends Component
         $this->redirectRoute('trainers.index', navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.trainers.trainer-form')
             ->title($this->trainer ? __('Edit trainer') : __('New trainer'));

@@ -34,6 +34,7 @@ class CourseIndex extends Component
         }
     }
 
+    /** @return LengthAwarePaginator<int, Course> */
     #[Computed]
     public function courses(): LengthAwarePaginator
     {

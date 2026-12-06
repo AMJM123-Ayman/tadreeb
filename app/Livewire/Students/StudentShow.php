@@ -11,6 +11,7 @@ use App\Models\Enrollment;
 use App\Models\Student;
 use DomainException;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -88,7 +89,7 @@ class StudentShow extends Component
         $this->redirectRoute('students.index', navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         $showMoney = auth()->user()->can('finance.view');
 

@@ -26,6 +26,7 @@ class Installment extends Model
         ];
     }
 
+    /** @return BelongsTo<Due, $this> */
     public function due(): BelongsTo
     {
         return $this->belongsTo(Due::class);

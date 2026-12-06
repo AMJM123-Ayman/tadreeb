@@ -28,6 +28,7 @@ class RoomIndex extends Component
         $this->resetPage();
     }
 
+    /** @return LengthAwarePaginator<int, Room> */
     #[Computed]
     public function rooms(): LengthAwarePaginator
     {

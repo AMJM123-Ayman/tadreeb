@@ -9,7 +9,9 @@ use App\Models\Due;
 use App\Models\ReceiptVoucher;
 use App\Models\Student;
 use App\Support\Money;
+use Carbon\CarbonImmutable;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use InvalidArgumentException;
 use Livewire\Component;
 
@@ -25,7 +27,7 @@ class StudentDues extends Component
 
     public string $discount = '0.00';
 
-    /** @var list<array{amount: string, due_on: string}> */
+    /** @var array<int, array{amount: string, due_on: string}> */
     public array $plan = [];
 
     public function mount(Student $student): void
@@ -76,7 +78,7 @@ class StudentDues extends Component
         $last = end($this->plan);
         $this->plan[] = [
             'amount' => '0.00',
-            'due_on' => $last ? date('Y-m-d', strtotime($last['due_on'].' +1 month')) : now()->toDateString(),
+            'due_on' => $last ? CarbonImmutable::parse($last['due_on'])->addMonth()->toDateString() : now()->toDateString(),
         ];
     }
 
@@ -140,7 +142,7 @@ class StudentDues extends Component
         return Due::whereHas('enrollment', fn ($q) => $q->where('student_id', $this->student->id))->findOrFail($id);
     }
 
-    public function render()
+    public function render(): View
     {
         $enrollments = $this->student->enrollments()
             ->with(['course:id,title,title_en', 'due.installments', 'due.receipts' => fn ($q) => $q->with('receiver:id,name')->orderBy('paid_on')->orderBy('id')])

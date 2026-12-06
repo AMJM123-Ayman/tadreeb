@@ -11,6 +11,7 @@ use App\Models\Enrollment;
 use App\Support\AttendanceRate;
 use App\Support\Settings;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Livewire\Component;
 
 class CourseCertificates extends Component
@@ -88,7 +89,7 @@ class CourseCertificates extends Component
     }
 
     /**
-     * @return list<array{enrollment: Enrollment, rate: ?float, eligible: bool}>
+     * @return array<int, array{enrollment: Enrollment, rate: ?float, eligible: bool}>
      */
     private function rows(): array
     {
@@ -109,7 +110,7 @@ class CourseCertificates extends Component
             ->all();
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.certificates.course-certificates', [
             'rows' => $this->rows(),

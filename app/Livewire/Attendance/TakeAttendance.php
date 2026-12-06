@@ -8,11 +8,15 @@ use App\Enums\EnrollmentStatus;
 use App\Models\CourseSession;
 use App\Models\Enrollment;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
+/**
+ * @property-read Collection<int, Enrollment> $enrollments
+ */
 class TakeAttendance extends Component
 {
     public CourseSession $session;
@@ -75,7 +79,7 @@ class TakeAttendance extends Component
         Flux::toast(variant: 'success', text: __('Attendance saved.'));
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.attendance.take-attendance')
             ->title(__('Attendance for :course', ['course' => $this->session->course->localName('title')]));

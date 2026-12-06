@@ -7,6 +7,7 @@ use App\Enums\Permission;
 use App\Enums\RolePreset;
 use App\Models\User;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Livewire\Attributes\Computed;
@@ -26,7 +27,7 @@ class UserForm extends Component
 
     public bool $is_active = true;
 
-    /** @var list<string> */
+    /** @var array<int, string> */
     public array $permissions = [];
 
     public function mount(?User $user = null): void
@@ -38,8 +39,8 @@ class UserForm extends Component
             $this->name = $user->name;
             $this->email = $user->email;
             $this->is_active = $user->is_active;
-            $this->role = $user->roles->first()?->name ?? RolePreset::Registrar->value;
-            $this->permissions = $user->getDirectPermissions()->pluck('name')->values()->all();
+            $this->role = $user->getRoleNames()->first() ?? RolePreset::Registrar->value;
+            $this->permissions = $user->getDirectPermissions()->pluck('name')->map(fn ($name) => (string) $name)->values()->all();
 
             return;
         }
@@ -96,7 +97,11 @@ class UserForm extends Component
         }
 
         $user = $saveUser->handle([
-            ...$validated,
+            'name' => $this->name,
+            'email' => $this->email,
+            'password' => $validated['password'] ?: null,
+            'role' => $this->role,
+            'is_active' => $this->is_active,
             'permissions' => array_values(array_unique($this->permissions)),
         ], $this->user);
 
@@ -106,7 +111,7 @@ class UserForm extends Component
     }
 
     /**
-     * @return array<string, list<Permission>>
+     * @return array<string, array<int, Permission>>
      */
     #[Computed]
     public function groups(): array
@@ -114,7 +119,7 @@ class UserForm extends Component
         return Permission::grouped();
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.users.user-form')
             ->title($this->user ? __('Edit staff account') : __('New staff account'));

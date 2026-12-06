@@ -47,6 +47,7 @@ class AuditIndex extends Component
         $this->resetPage();
     }
 
+    /** @return LengthAwarePaginator<int, AuditLog> */
     #[Computed]
     public function logs(): LengthAwarePaginator
     {
@@ -70,12 +71,12 @@ class AuditIndex extends Component
     }
 
     /**
-     * @return list<string>
+     * @return array<int, string>
      */
     #[Computed]
     public function modules(): array
     {
-        return AuditLog::query()->whereNotNull('auditable_type')->distinct()->orderBy('auditable_type')->pluck('auditable_type')->all();
+        return AuditLog::query()->whereNotNull('auditable_type')->distinct()->orderBy('auditable_type')->pluck('auditable_type')->map(fn ($type) => (string) $type)->values()->all();
     }
 
     private function validDate(string $value): bool

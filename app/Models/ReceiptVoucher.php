@@ -38,16 +38,19 @@ class ReceiptVoucher extends Model
         ];
     }
 
+    /** @return BelongsTo<Due, $this> */
     public function due(): BelongsTo
     {
         return $this->belongsTo(Due::class);
     }
 
+    /** @return BelongsTo<Student, $this> */
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class)->withTrashed();
     }
 
+    /** @return BelongsTo<User, $this> */
     public function receiver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'received_by');

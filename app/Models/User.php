@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Spatie\Permission\Contracts\Permission;
 use Spatie\Permission\Traits\HasRoles;
 
 /**
@@ -56,12 +57,15 @@ class User extends Authenticatable implements PasskeyUser
     /**
      * Only permissions saved on the user count. A role is a label and a
      * preset for the form, so anything attached to a role row is ignored.
+     *
+     * @param  string|int|Permission|\BackedEnum  $permission
      */
     public function hasPermissionTo($permission, ?string $guardName = null): bool
     {
         return $this->hasDirectPermission($this->filterPermission($permission, $guardName));
     }
 
+    /** @return HasOne<Trainer, $this> */
     public function trainer(): HasOne
     {
         return $this->hasOne(Trainer::class);

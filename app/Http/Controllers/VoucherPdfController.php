@@ -32,6 +32,10 @@ class VoucherPdfController extends Controller
         return $this->send('pdf.payment-voucher', ['voucher' => $voucher, 'title' => $voucher->number], $voucher, $request);
     }
 
+    /**
+     * @param  view-string  $view
+     * @param  array<string, mixed>  $data
+     */
     private function send(string $view, array $data, ReceiptVoucher|PaymentVoucher $voucher, Request $request): Response
     {
         $locale = in_array($request->query('lang'), ['ar', 'en'], true) ? $request->query('lang') : app()->getLocale();

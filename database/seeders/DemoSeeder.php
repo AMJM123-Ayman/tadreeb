@@ -50,6 +50,8 @@ use RuntimeException;
  */
 class DemoSeeder extends Seeder
 {
+    private const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
     private CarbonImmutable $today;
 
     private User $admin;
@@ -168,6 +170,7 @@ class DemoSeeder extends Seeder
             'service' => ['مهارات التواصل وخدمة العملاء', 'Communication and customer service', 'course', $seminar, $heba, '900.00', 25, 14, 42, [$slot(4, '16:00', '19:00')]],
         ];
 
+        /** @var array<string, Course> $courses */
         $courses = [];
 
         foreach ($plan as $key => [$title, $titleEn, $type, $room, $trainer, $fee, $seats, $start, $end, $slots]) {
@@ -375,7 +378,7 @@ class DemoSeeder extends Seeder
     }
 
     /**
-     * @return list<array{amount: string, due_on: string}>
+     * @return array<int, array{amount: string, due_on: string}>
      */
     private function installments(string $total, int $parts, CarbonImmutable $from): array
     {
@@ -442,7 +445,7 @@ class DemoSeeder extends Seeder
 
         while ($month->lte($this->today)) {
             $lines = [
-                [$rent, '12000.00', 'الحاج سيد عبد العظيم (مالك العقار)', 1, 'إيجار شهر '.$month->locale('ar')->translatedFormat('F')],
+                [$rent, '12000.00', 'الحاج سيد عبد العظيم (مالك العقار)', 1, 'إيجار شهر '.self::ARABIC_MONTHS[$month->month - 1]],
                 [$internet, '650.00', 'WE', 5, null],
                 [$utilities, Money::fromMinor(mt_rand(1400, 2600) * 100), 'شركة جنوب القاهرة لتوزيع الكهرباء', 10, null],
                 [$supplies, Money::fromMinor(mt_rand(300, 900) * 100), 'مكتبة الشروق', mt_rand(3, 20), 'أقلام سبورة وورق طباعة'],

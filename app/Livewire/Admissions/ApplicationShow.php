@@ -9,6 +9,7 @@ use App\Models\Application;
 use App\Models\Course;
 use App\Models\Student;
 use Flux\Flux;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -89,7 +90,7 @@ class ApplicationShow extends Component
         $this->redirectRoute('students.show', $enrollment->student_id, navigate: true);
     }
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.admissions.application-show', [
             'notes' => $this->application->notes()->with('user:id,name')->get(),
