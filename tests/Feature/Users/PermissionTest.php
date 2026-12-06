@@ -5,12 +5,7 @@ use App\Enums\Permission;
 use App\Enums\RolePreset;
 use App\Livewire\Users\UserForm;
 use App\Models\User;
-use Database\Seeders\PermissionSeeder;
 use Livewire\Livewire;
-
-beforeEach(function () {
-    $this->seed(PermissionSeeder::class);
-});
 
 function staff(RolePreset $role, ?array $permissions = null): User
 {

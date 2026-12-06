@@ -136,5 +136,19 @@
     "Changes": "التغييرات",
     "IP": "عنوان IP",
     "System": "النظام",
-    "Nothing recorded for these filters.": "لا توجد عمليات مطابقة لهذه الفلاتر."
+    "Nothing recorded for these filters.": "لا توجد عمليات مطابقة لهذه الفلاتر.",
+    "Administration": "الإدارة",
+    "Institute settings": "إعدادات المعهد",
+    "Name, contact details and defaults used across the system and on printed papers": "الاسم وبيانات التواصل والقيم الافتراضية المستخدمة في النظام وفي المطبوعات",
+    "Institute name (Arabic)": "اسم المعهد (عربي)",
+    "Institute name (English)": "اسم المعهد (إنجليزي)",
+    "Optional. English screens and papers use the Arabic name when this is empty.": "اختياري. لو تركته فارغًا تستخدم الشاشات والمطبوعات الإنجليزية الاسم العربي.",
+    "Phone": "الهاتف",
+    "Address": "العنوان",
+    "Currency": "العملة",
+    "Attendance needed for a certificate (%)": "نسبة الحضور المطلوبة للشهادة (%)",
+    "Current logo": "الشعار الحالي",
+    "Logo": "الشعار",
+    "PNG, JPG or WebP, up to 2 MB.": "PNG أو JPG أو WebP، بحد أقصى 2 ميجابايت.",
+    "Settings saved.": "تم حفظ الإعدادات."
 }

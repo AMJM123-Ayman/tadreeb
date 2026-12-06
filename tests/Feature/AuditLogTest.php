@@ -5,12 +5,7 @@ use App\Enums\RolePreset;
 use App\Livewire\Audit\AuditIndex;
 use App\Models\AuditLog;
 use App\Models\User;
-use Database\Seeders\PermissionSeeder;
 use Livewire\Livewire;
-
-beforeEach(function () {
-    $this->seed(PermissionSeeder::class);
-});
 
 function auditStaff(RolePreset $role): User
 {

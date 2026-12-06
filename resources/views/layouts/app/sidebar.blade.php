@@ -17,21 +17,25 @@
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
-                @can('viewAny', App\Models\User::class)
-                    <flux:sidebar.group class="grid">
-                        <flux:sidebar.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.*')" wire:navigate>
-                            {{ __('Staff') }}
-                        </flux:sidebar.item>
+                @canany(['users.view', 'audit.view', 'settings.view'])
+                    <flux:sidebar.group :heading="__('Administration')" class="grid">
+                        @can('viewAny', App\Models\User::class)
+                            <flux:sidebar.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.*')" wire:navigate>
+                                {{ __('Staff') }}
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('viewAny', App\Models\AuditLog::class)
+                            <flux:sidebar.item icon="clipboard-document-list" :href="route('audit.index')" :current="request()->routeIs('audit.*')" wire:navigate>
+                                {{ __('Audit log') }}
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('viewAny', App\Models\Setting::class)
+                            <flux:sidebar.item icon="building-office" :href="route('institute.settings')" :current="request()->routeIs('institute.*')" wire:navigate>
+                                {{ __('Institute settings') }}
+                            </flux:sidebar.item>
+                        @endcan
                     </flux:sidebar.group>
-                @endcan
-
-                @can('viewAny', App\Models\AuditLog::class)
-                    <flux:sidebar.group class="grid">
-                        <flux:sidebar.item icon="clipboard-document-list" :href="route('audit.index')" :current="request()->routeIs('audit.*')" wire:navigate>
-                            {{ __('Audit log') }}
-                        </flux:sidebar.item>
-                    </flux:sidebar.group>
-                @endcan
+                @endcanany
             </flux:sidebar.nav>
 
             <flux:spacer />
