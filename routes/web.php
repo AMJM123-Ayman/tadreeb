@@ -3,6 +3,7 @@
 use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\ExpenseAttachmentController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\VoucherPdfController;
 use App\Livewire\Admissions\ApplicationIndex;
 use App\Livewire\Admissions\ApplicationShow;
 use App\Livewire\Attendance\CourseAttendanceReport;
@@ -53,6 +54,8 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('expenses', ExpenseIndex::class)->name('expenses.index');
     Route::livewire('expenses/create', ExpenseForm::class)->name('expenses.create');
     Route::get('expenses/{voucher}/invoice', [ExpenseAttachmentController::class, 'show'])->name('expenses.attachment');
+    Route::get('expenses/{voucher}/pdf', [VoucherPdfController::class, 'payment'])->name('expenses.pdf');
+    Route::get('receipts/{receipt}/pdf', [VoucherPdfController::class, 'receipt'])->name('receipts.pdf');
     Route::livewire('expense-categories', ExpenseCategories::class)->name('expense-categories.index');
 
     Route::livewire('attendance', TodaySessions::class)->name('attendance.today');

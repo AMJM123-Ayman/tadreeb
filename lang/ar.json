@@ -364,5 +364,12 @@
     "No expenses in this month.": "لا توجد مصروفات في هذا الشهر.",
     "The voucher stays on record, marked cancelled, and leaves the totals.": "يبقى السند مسجلًا بعلامة الإلغاء ويخرج من الإجماليات.",
     "The invoice must be a PDF, JPG or PNG file.": "يجب أن تكون الفاتورة ملف PDF أو JPG أو PNG.",
-    "Finance": "المالية"
+    "Finance": "المالية",
+    "Receipt voucher": "سند قبض",
+    "Payment voucher": "سند صرف",
+    "Received from": "استلمنا من",
+    "Recorded by": "سجّله",
+    "Accountant signature": "توقيع المحاسب",
+    "Student signature": "توقيع الطالب",
+    "Print": "طباعة"
 }

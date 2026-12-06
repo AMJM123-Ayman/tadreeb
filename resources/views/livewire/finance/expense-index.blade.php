@@ -58,6 +58,7 @@
                     <flux:table.cell align="end" @class(['tabular-nums', 'line-through' => $voucher->isCancelled()])>{{ App\Support\Money::format($voucher->amount) }}</flux:table.cell>
                     <flux:table.cell class="text-end">
                         <div class="flex items-center justify-end gap-1">
+                            <flux:button size="sm" variant="ghost" icon="printer" :href="route('expenses.pdf', $voucher)" target="_blank" :aria-label="__('Print')" />
                             @if ($voucher->attachment_path)
                                 <flux:button size="sm" variant="ghost" icon="paper-clip" :href="route('expenses.attachment', $voucher)" target="_blank" :aria-label="__('Invoice')" />
                             @endif

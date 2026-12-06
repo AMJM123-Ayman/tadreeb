@@ -84,15 +84,18 @@
                                         <flux:table.cell align="end" @class(['tabular-nums', 'line-through' => $receipt->isCancelled()])>{{ App\Support\Money::format($receipt->amount) }}</flux:table.cell>
                                         <flux:table.cell>{{ $receipt->receiver?->name }}</flux:table.cell>
                                         <flux:table.cell class="text-end">
-                                            @if ($receipt->isCancelled())
-                                                <flux:tooltip :content="$receipt->cancel_reason">
-                                                    <flux:badge size="sm" color="red">{{ __('Cancelled') }}</flux:badge>
-                                                </flux:tooltip>
-                                            @else
-                                                @can('cancel', $receipt)
-                                                    <flux:button size="sm" variant="ghost" wire:click="startCancel({{ $receipt->id }})">{{ __('Cancel receipt') }}</flux:button>
-                                                @endcan
-                                            @endif
+                                            <div class="flex items-center justify-end gap-1">
+                                                <flux:button size="sm" variant="ghost" icon="printer" :href="route('receipts.pdf', $receipt)" target="_blank" :aria-label="__('Print')" />
+                                                @if ($receipt->isCancelled())
+                                                    <flux:tooltip :content="$receipt->cancel_reason">
+                                                        <flux:badge size="sm" color="red">{{ __('Cancelled') }}</flux:badge>
+                                                    </flux:tooltip>
+                                                @else
+                                                    @can('cancel', $receipt)
+                                                        <flux:button size="sm" variant="ghost" wire:click="startCancel({{ $receipt->id }})">{{ __('Cancel receipt') }}</flux:button>
+                                                    @endcan
+                                                @endif
+                                            </div>
                                         </flux:table.cell>
                                     </flux:table.row>
                                 @endforeach
