@@ -17,6 +17,7 @@ use App\Livewire\Certificates\CertificateTemplateSettings;
 use App\Livewire\Certificates\CourseCertificates;
 use App\Livewire\Courses\CourseForm;
 use App\Livewire\Courses\CourseIndex;
+use App\Livewire\Dashboard;
 use App\Livewire\Finance\ExpenseCategories;
 use App\Livewire\Finance\ExpenseForm;
 use App\Livewire\Finance\ExpenseIndex;
@@ -39,7 +40,7 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::livewire('dashboard', Dashboard::class)->name('dashboard');
     Route::post('locale', [LocaleController::class, 'update'])->name('locale.update');
     Route::get('branding/logo', [BrandingController::class, 'logo'])->name('branding.logo');
 
