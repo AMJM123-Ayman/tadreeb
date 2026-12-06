@@ -35,4 +35,10 @@ return [
         'withdrawn' => 'Withdrawn',
         'completed' => 'Completed',
     ],
+    'attendance_status' => [
+        'present' => 'Present',
+        'late' => 'Late',
+        'absent' => 'Absent',
+        'excused' => 'Excused',
+    ],
 ];

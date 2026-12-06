@@ -16,4 +16,5 @@ return [
     'demo_reset' => 'Demo reset',
     'session_moved' => 'Session moved',
     'session_cancelled' => 'Session cancelled',
+    'attendance_changed' => 'Attendance corrected',
 ];

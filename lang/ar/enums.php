@@ -27,12 +27,18 @@ return [
         'phone' => 'مكالمة',
         'facebook' => 'فيسبوك',
         'whatsapp' => 'واتساب',
-        'referral' => 'ترشيح من حد',
+        'referral' => 'ترشيح من شخص',
         'other' => 'أخرى',
     ],
     'enrollment_status' => [
         'active' => 'مسجّل',
         'withdrawn' => 'انسحب',
         'completed' => 'أنهى الدورة',
+    ],
+    'attendance_status' => [
+        'present' => 'حاضر',
+        'late' => 'متأخر',
+        'absent' => 'غائب',
+        'excused' => 'بعذر',
     ],
 ];

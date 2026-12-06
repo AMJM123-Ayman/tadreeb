@@ -7,9 +7,14 @@
             </flux:subheading>
         </div>
 
-        @can('update', $student)
-            <flux:button icon="pencil-square" :href="route('students.edit', $student)" wire:navigate>{{ __('Edit') }}</flux:button>
-        @endcan
+        <div class="flex gap-2">
+            @can('attendance.view')
+                <flux:button icon="check-circle" :href="route('students.attendance', $student)" wire:navigate>{{ __('Attendance') }}</flux:button>
+            @endcan
+            @can('update', $student)
+                <flux:button icon="pencil-square" :href="route('students.edit', $student)" wire:navigate>{{ __('Edit') }}</flux:button>
+            @endcan
+        </div>
     </div>
 
     <div class="grid gap-8 lg:grid-cols-[minmax(0,18rem)_1fr]">

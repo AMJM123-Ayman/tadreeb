@@ -32,8 +32,13 @@
                     </flux:sidebar.group>
                 @endcanany
 
-                @canany(['courses.view', 'rooms.view', 'trainers.view'])
+                @canany(['courses.view', 'rooms.view', 'trainers.view', 'attendance.take', 'attendance.view'])
                     <flux:sidebar.group :heading="__('Institute')" class="grid">
+                        @canany(['attendance.take', 'attendance.view'])
+                            <flux:sidebar.item icon="check-circle" :href="route('attendance.today')" :current="request()->routeIs('attendance.*')" wire:navigate>
+                                {{ __('Attendance') }}
+                            </flux:sidebar.item>
+                        @endcanany
                         @can('viewAny', App\Models\Course::class)
                             <flux:sidebar.item icon="book-open" :href="route('courses.index')" :current="request()->routeIs('courses.*')" wire:navigate>
                                 {{ __('Courses') }}

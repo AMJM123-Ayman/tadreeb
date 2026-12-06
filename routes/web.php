@@ -4,6 +4,10 @@ use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\LocaleController;
 use App\Livewire\Admissions\ApplicationIndex;
 use App\Livewire\Admissions\ApplicationShow;
+use App\Livewire\Attendance\CourseAttendanceReport;
+use App\Livewire\Attendance\StudentAttendanceReport;
+use App\Livewire\Attendance\TakeAttendance;
+use App\Livewire\Attendance\TodaySessions;
 use App\Livewire\Audit\AuditIndex;
 use App\Livewire\Courses\CourseForm;
 use App\Livewire\Courses\CourseIndex;
@@ -34,6 +38,12 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('students/create', StudentForm::class)->name('students.create');
     Route::livewire('students/{student}', StudentShow::class)->name('students.show');
     Route::livewire('students/{student}/edit', StudentForm::class)->name('students.edit');
+
+    Route::livewire('students/{student}/attendance', StudentAttendanceReport::class)->name('students.attendance');
+
+    Route::livewire('attendance', TodaySessions::class)->name('attendance.today');
+    Route::livewire('attendance/sessions/{session}', TakeAttendance::class)->name('attendance.take');
+    Route::livewire('courses/{course}/attendance', CourseAttendanceReport::class)->name('courses.attendance');
 
     Route::livewire('courses', CourseIndex::class)->name('courses.index');
     Route::livewire('courses/create', CourseForm::class)->name('courses.create');

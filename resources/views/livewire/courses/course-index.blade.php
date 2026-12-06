@@ -50,6 +50,9 @@
                         <flux:badge size="sm" :color="$course->status->color()" inset="top bottom">{{ $course->status->label() }}</flux:badge>
                     </flux:table.cell>
                     <flux:table.cell class="text-end">
+                        @can('attendance.view')
+                            <flux:button size="sm" variant="ghost" :href="route('courses.attendance', $course)" wire:navigate>{{ __('Attendance') }}</flux:button>
+                        @endcan
                         @can('update', $course)
                             <flux:button size="sm" variant="ghost" :href="route('courses.edit', $course)" wire:navigate>{{ __('Edit') }}</flux:button>
                         @endcan

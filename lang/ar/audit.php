@@ -16,4 +16,5 @@ return [
     'demo_reset' => 'إعادة بيانات العرض',
     'session_moved' => 'نقل محاضرة',
     'session_cancelled' => 'إلغاء محاضرة',
+    'attendance_changed' => 'تعديل حضور',
 ];
