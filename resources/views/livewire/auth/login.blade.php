@@ -50,5 +50,21 @@
                 </flux:button>
             </div>
         </form>
+
+        @if (config('tadreeb.demo'))
+            <div class="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-700" data-demo-accounts>
+                <p class="font-medium">{{ __('Demo accounts') }}</p>
+                <p class="mt-1 text-zinc-500">{{ __('Password for all of them:') }} <span dir="ltr" class="font-mono">demo1234</span></p>
+                <ul class="mt-3 space-y-1">
+                    @foreach (\App\Enums\RolePreset::cases() as $role)
+                        <li class="flex justify-between gap-4">
+                            <span>{{ $role->label() }}</span>
+                            <span dir="ltr" class="font-mono text-zinc-600 dark:text-zinc-300">{{ $role->value }}@demo.tadreeb.test</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="mt-3 text-zinc-500">{{ __('The data goes back to the start every night.') }}</p>
+            </div>
+        @endif
     </div>
 </x-layouts::auth>

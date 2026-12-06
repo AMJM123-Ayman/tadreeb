@@ -445,5 +445,9 @@
     "No courses are planned to start.": "لا توجد دورات مقرر بدؤها.",
     "Overdue students": "طلاب متأخرون في السداد",
     "Nobody is late on a payment.": "لا يوجد أي طالب متأخر في السداد.",
-    "All outstanding dues": "كل المستحقات المتبقية"
+    "All outstanding dues": "كل المستحقات المتبقية",
+    "This is turned off in the demo.": "هذه العملية غير متاحة في النسخة التجريبية.",
+    "Demo accounts": "حسابات التجربة",
+    "Password for all of them:": "كلمة المرور لجميع الحسابات:",
+    "The data goes back to the start every night.": "تعود البيانات إلى حالتها الأولى كل ليلة."
 }

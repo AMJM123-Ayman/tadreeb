@@ -1,8 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Only does anything on the public demo; see ResetDemo.
+Schedule::command('tadreeb:reset-demo')->dailyAt('03:00')->when(fn () => config('tadreeb.demo'));
