@@ -33,6 +33,8 @@ enum Permission: string
 
     case AttendanceView = 'attendance.view';
     case AttendanceTake = 'attendance.take';
+    case AttendanceAll = 'attendance.all';
+    case AttendanceEditOld = 'attendance.edit_old';
 
     case FinanceView = 'finance.view';
     case FinanceCreate = 'finance.create';
@@ -42,6 +44,7 @@ enum Permission: string
 
     case CertificatesView = 'certificates.view';
     case CertificatesIssue = 'certificates.issue';
+    case CertificatesOverride = 'certificates.override';
 
     case UsersView = 'users.view';
     case UsersCreate = 'users.create';

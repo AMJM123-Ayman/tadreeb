@@ -214,3 +214,34 @@ it('opens the attendance reports and keeps a trainer to their own course', funct
     $this->get(route('attendance.today'))->assertOk();
     $this->get(route('students.attendance', $enrollment->student_id))->assertOk()->assertSee('100%');
 });
+
+it('keeps a registrar without the all sessions permission to their own sessions', function () {
+    $user = staff(RolePreset::Registrar, ['attendance.view', 'attendance.take']);
+    $trainer = Trainer::factory()->create(['user_id' => $user->id]);
+    $mine = sessionFor(Course::factory()->create(['trainer_id' => $trainer->id, 'status' => 'running']), '2026-12-20');
+    $theirs = sessionFor(Course::factory()->create(['status' => 'running']), '2026-12-20');
+
+    $this->actingAs($user);
+
+    $this->get(route('attendance.take', $mine))->assertOk();
+    $this->get(route('attendance.take', $theirs))->assertForbidden();
+    expect(Livewire::test(TodaySessions::class)->get('sessions')->pluck('id')->all())->toBe([$mine->id]);
+});
+
+it('lets a trainer with the all sessions permission take any session', function () {
+    [$user] = trainerUser();
+    $user->givePermissionTo('attendance.all');
+    $theirs = sessionFor(Course::factory()->create(['status' => 'running']), '2026-12-20');
+
+    $this->actingAs($user)->get(route('attendance.take', $theirs))->assertOk();
+});
+
+it('lets old attendance be edited by permission and not by the admin label', function () {
+    $session = sessionFor(Course::factory()->create(['status' => 'running']), '2026-12-01', 'held');
+
+    $labelOnly = staff(RolePreset::Admin, array_values(array_diff(RolePreset::Admin->permissionValues(), ['attendance.edit_old'])));
+    $registrar = staff(RolePreset::Registrar, [...RolePreset::Registrar->permissionValues(), 'attendance.edit_old']);
+
+    expect($labelOnly->can('take', $session))->toBeFalse()
+        ->and($registrar->can('take', $session))->toBeTrue();
+});

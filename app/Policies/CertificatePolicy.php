@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\RolePreset;
 use App\Models\Certificate;
 use App\Models\User;
 
@@ -24,10 +23,10 @@ class CertificatePolicy
     }
 
     /**
-     * Issuing below the attendance threshold is the admin's call.
+     * Issuing below the attendance threshold needs its own permission.
      */
     public function override(User $user): bool
     {
-        return $user->can('certificates.issue') && $user->hasRole(RolePreset::Admin->value);
+        return $user->can('certificates.issue') && $user->can('certificates.override');
     }
 }

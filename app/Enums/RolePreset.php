@@ -29,6 +29,7 @@ enum RolePreset: string
                 ...Permission::forModule('students'),
                 Permission::AttendanceView,
                 Permission::AttendanceTake,
+                Permission::AttendanceAll,
                 Permission::CertificatesView,
             ],
             self::Accountant => [

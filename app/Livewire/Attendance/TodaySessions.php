@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Attendance;
 
-use App\Enums\RolePreset;
 use App\Enums\SessionStatus;
 use App\Models\CourseSession;
 use Carbon\CarbonImmutable;
@@ -48,7 +47,7 @@ class TodaySessions extends Component
     public function sessions(): Collection
     {
         $user = auth()->user();
-        $isTrainer = $user->hasRole(RolePreset::Trainer->value);
+        $isTrainer = $user->onlyOwnSessions();
 
         if ($isTrainer && ! $user->trainer) {
             return collect();

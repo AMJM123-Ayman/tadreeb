@@ -2,7 +2,6 @@
 
 namespace App\Policies;
 
-use App\Enums\RolePreset;
 use App\Enums\SessionStatus;
 use App\Models\CourseSession;
 use App\Models\User;
@@ -28,12 +27,12 @@ class CourseSessionPolicy
             return false;
         }
 
-        if ($user->hasRole(RolePreset::Trainer->value) && $session->trainer_id !== $user->trainer?->id) {
+        if ($user->onlyOwnSessions() && $session->trainer_id !== $user->trainer?->id) {
             return false;
         }
 
         if ($session->date->lt($today->subDays(self::EDIT_WINDOW_DAYS))) {
-            return $user->hasRole(RolePreset::Admin->value);
+            return $user->can('attendance.edit_old');
         }
 
         return true;

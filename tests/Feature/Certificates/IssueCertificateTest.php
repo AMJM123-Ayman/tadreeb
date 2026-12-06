@@ -136,3 +136,18 @@ it('opens the certificate pages in english', function () {
     $this->get(route('certificates.preview', ['lang' => 'en']))->assertOk()->assertHeader('Content-Type', 'application/pdf');
     $this->get(route('students.dues', $enrollment->student_id))->assertOk()->assertSee('Installment');
 });
+
+it('gives the override to whoever holds the override permission', function () {
+    $below = app(EnrollStudent::class)->handle(Student::factory()->create(), enrollmentWithAttendance(9)->course);
+
+    $this->actingAs(staff(RolePreset::Registrar, [...RolePreset::Registrar->permissionValues(), 'certificates.issue', 'certificates.override']));
+    Livewire::test(CourseCertificates::class, ['course' => $below->course])
+        ->call('startOverride', $below->id)
+        ->assertOk();
+
+    $labelOnly = staff(RolePreset::Admin, array_values(array_diff(RolePreset::Admin->permissionValues(), ['certificates.override'])));
+    $this->actingAs($labelOnly);
+    Livewire::test(CourseCertificates::class, ['course' => $below->course])
+        ->call('startOverride', $below->id)
+        ->assertForbidden();
+});

@@ -74,6 +74,14 @@ class User extends Authenticatable implements PasskeyUser
     /**
      * Get the user's initials
      */
+    /**
+     * Without attendance.all a user only sees and marks the sessions of their own trainer record.
+     */
+    public function onlyOwnSessions(): bool
+    {
+        return ! $this->can('attendance.all');
+    }
+
     public function initials(): string
     {
         $initials = Str::initials($this->name, true);

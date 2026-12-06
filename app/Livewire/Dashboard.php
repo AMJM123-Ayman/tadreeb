@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Enums\RolePreset;
 use App\Queries\Dashboard\ActiveCounts;
 use App\Queries\Dashboard\ApplicationsToday;
 use App\Queries\Dashboard\AttendanceToday;
@@ -30,11 +29,11 @@ class Dashboard extends Component
 
         if ($user->can('dashboard.view')) {
             if ($user->canAny(['attendance.view', 'courses.view'])) {
-                $isTrainer = $user->hasRole(RolePreset::Trainer->value);
+                $isTrainer = $user->onlyOwnSessions();
                 $cards['sessions_today'] = $isTrainer && ! $user->trainer ? 0 : SessionsToday::count($isTrainer ? $user->trainer->id : null);
             }
 
-            if ($user->can('attendance.view') && ! $user->hasRole(RolePreset::Trainer->value)) {
+            if ($user->can('attendance.view') && ! $user->onlyOwnSessions()) {
                 $cards['attendance_today'] = AttendanceToday::rate();
             }
 

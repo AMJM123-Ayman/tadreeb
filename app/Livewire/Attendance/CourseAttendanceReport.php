@@ -4,7 +4,6 @@ namespace App\Livewire\Attendance;
 
 use App\Enums\AttendanceStatus;
 use App\Enums\EnrollmentStatus;
-use App\Enums\RolePreset;
 use App\Enums\SessionStatus;
 use App\Models\Course;
 use App\Models\CourseSession;
@@ -22,7 +21,7 @@ class CourseAttendanceReport extends Component
         $user = auth()->user();
 
         abort_unless($user->can('attendance.view'), 403);
-        abort_if($user->hasRole(RolePreset::Trainer->value) && $course->trainer_id !== $user->trainer?->id, 403);
+        abort_if($user->onlyOwnSessions() && $course->trainer_id !== $user->trainer?->id, 403);
 
         $this->course = $course;
     }
