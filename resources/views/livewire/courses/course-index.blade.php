@@ -53,6 +53,9 @@
                         @can('attendance.view')
                             <flux:button size="sm" variant="ghost" :href="route('courses.attendance', $course)" wire:navigate>{{ __('Attendance') }}</flux:button>
                         @endcan
+                        @can('viewAny', App\Models\Certificate::class)
+                            <flux:button size="sm" variant="ghost" :href="route('courses.certificates', $course)" wire:navigate>{{ __('Certificates') }}</flux:button>
+                        @endcan
                         @can('update', $course)
                             <flux:button size="sm" variant="ghost" :href="route('courses.edit', $course)" wire:navigate>{{ __('Edit') }}</flux:button>
                         @endcan

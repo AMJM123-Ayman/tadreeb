@@ -1,7 +1,15 @@
 <section class="w-full max-w-3xl">
-    <div class="mb-6">
-        <flux:heading size="xl" level="1">{{ __('Institute settings') }}</flux:heading>
-        <flux:subheading>{{ __('Name, contact details and defaults used across the system and on printed papers') }}</flux:subheading>
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <flux:heading size="xl" level="1">{{ __('Institute settings') }}</flux:heading>
+            <flux:subheading>{{ __('Name, contact details and defaults used across the system and on printed papers') }}</flux:subheading>
+        </div>
+        <div class="flex gap-2">
+            @can('update', App\Models\Setting::class)
+                <flux:button icon="document-text" :href="route('institute.certificate')" wire:navigate>{{ __('Certificate template') }}</flux:button>
+                <flux:button icon="tag" :href="route('expense-categories.index')" wire:navigate>{{ __('Expense categories') }}</flux:button>
+            @endcan
+        </div>
     </div>
 
     <form wire:submit="save" class="space-y-6">

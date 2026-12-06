@@ -12,7 +12,7 @@ class PdfRenderer
      * Arabic font for Arabic runs on its own (autoLangToFont), so an Arabic
      * name inside an English page still joins and reads right to left.
      */
-    public function render(string $view, array $data, string $locale, string $orientation = 'P'): string
+    public function render(string $view, array $data, string $locale, string $orientation = 'P', array $options = []): string
     {
         $html = $this->html($view, $data, $locale);
 
@@ -29,6 +29,7 @@ class PdfRenderer
             'margin_right' => 15,
             'margin_top' => 15,
             'margin_bottom' => 15,
+            ...$options,
         ]);
 
         $mpdf->autoScriptToLang = true;

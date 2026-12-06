@@ -14,4 +14,5 @@ return [
     'ReceiptVoucher' => 'سند قبض',
     'PaymentVoucher' => 'سند صرف',
     'ExpenseCategory' => 'بند مصروفات',
+    'Certificate' => 'شهادة',
 ];

@@ -46,6 +46,11 @@ class Enrollment extends Model
         return $this->hasMany(Attendance::class);
     }
 
+    public function certificate(): HasOne
+    {
+        return $this->hasOne(Certificate::class);
+    }
+
     public function due(): HasOne
     {
         return $this->hasOne(Due::class);

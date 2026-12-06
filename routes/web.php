@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BrandingController;
+use App\Http\Controllers\CertificatePdfController;
 use App\Http\Controllers\ExpenseAttachmentController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ReportPdfController;
@@ -12,6 +13,8 @@ use App\Livewire\Attendance\StudentAttendanceReport;
 use App\Livewire\Attendance\TakeAttendance;
 use App\Livewire\Attendance\TodaySessions;
 use App\Livewire\Audit\AuditIndex;
+use App\Livewire\Certificates\CertificateTemplateSettings;
+use App\Livewire\Certificates\CourseCertificates;
 use App\Livewire\Courses\CourseForm;
 use App\Livewire\Courses\CourseIndex;
 use App\Livewire\Finance\ExpenseCategories;
@@ -66,6 +69,11 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('attendance', TodaySessions::class)->name('attendance.today');
     Route::livewire('attendance/sessions/{session}', TakeAttendance::class)->name('attendance.take');
     Route::livewire('courses/{course}/attendance', CourseAttendanceReport::class)->name('courses.attendance');
+
+    Route::livewire('courses/{course}/certificates', CourseCertificates::class)->name('courses.certificates');
+    Route::get('certificates/{certificate}/pdf', [CertificatePdfController::class, 'show'])->name('certificates.pdf');
+    Route::get('certificates/preview', [CertificatePdfController::class, 'preview'])->name('certificates.preview');
+    Route::livewire('institute/certificate', CertificateTemplateSettings::class)->name('institute.certificate');
 
     Route::livewire('courses', CourseIndex::class)->name('courses.index');
     Route::livewire('courses/create', CourseForm::class)->name('courses.create');

@@ -14,4 +14,5 @@ return [
     'ReceiptVoucher' => 'Receipt',
     'PaymentVoucher' => 'Expense voucher',
     'ExpenseCategory' => 'Expense category',
+    'Certificate' => 'Certificate',
 ];

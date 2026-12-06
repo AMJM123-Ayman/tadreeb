@@ -57,7 +57,7 @@
                                     <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($row['installment']->amount) }}</flux:table.cell>
                                     <flux:table.cell align="end" class="tabular-nums">{{ App\Support\Money::format($row['paid']) }}</flux:table.cell>
                                     <flux:table.cell>
-                                        <flux:badge size="sm" :color="['paid' => 'green', 'partial' => 'amber', 'overdue' => 'red', 'open' => 'zinc'][$row['state']]">{{ __('installment.'.$row['state']) }}</flux:badge>
+                                        <flux:badge size="sm" :color="['paid' => 'green', 'partial' => 'amber', 'overdue' => 'red', 'open' => 'zinc'][$row['state']]">{{ __('installment_state.'.$row['state']) }}</flux:badge>
                                     </flux:table.cell>
                                 </flux:table.row>
                             @endforeach
