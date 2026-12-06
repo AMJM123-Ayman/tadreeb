@@ -3,4 +3,6 @@
 return [
     'User' => 'موظف',
     'Setting' => 'إعداد',
+    'Room' => 'قاعة',
+    'Trainer' => 'مدرب',
 ];

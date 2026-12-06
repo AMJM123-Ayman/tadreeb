@@ -17,6 +17,21 @@
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
+                @canany(['rooms.view', 'trainers.view'])
+                    <flux:sidebar.group :heading="__('Institute')" class="grid">
+                        @can('viewAny', App\Models\Room::class)
+                            <flux:sidebar.item icon="building-library" :href="route('rooms.index')" :current="request()->routeIs('rooms.*')" wire:navigate>
+                                {{ __('Rooms') }}
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('viewAny', App\Models\Trainer::class)
+                            <flux:sidebar.item icon="academic-cap" :href="route('trainers.index')" :current="request()->routeIs('trainers.*')" wire:navigate>
+                                {{ __('Trainers') }}
+                            </flux:sidebar.item>
+                        @endcan
+                    </flux:sidebar.group>
+                @endcanany
+
                 @canany(['users.view', 'audit.view', 'settings.view'])
                     <flux:sidebar.group :heading="__('Administration')" class="grid">
                         @can('viewAny', App\Models\User::class)

@@ -1,5 +1,8 @@
 <?php
 
+use App\Actions\Users\SaveUser;
+use App\Enums\RolePreset;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -38,17 +41,25 @@ expect()->extend('toBeOne', function () {
 });
 
 /*
+/*
 |--------------------------------------------------------------------------
 | Functions
 |--------------------------------------------------------------------------
-|
-| While Pest is very powerful out-of-the-box, you may have some testing code specific to your
-| project that you don't want to repeat in every file. Here you can also expose helpers as
-| global functions to help you to reduce the number of lines of code in your test files.
-|
 */
 
-function something()
+/**
+ * A saved staff account with the role's preset, or with the given permissions.
+ *
+ * @param  list<string>|null  $permissions
+ */
+function staff(RolePreset $role, ?array $permissions = null): User
 {
-    // ..
+    return app(SaveUser::class)->handle([
+        'name' => fake()->name(),
+        'email' => fake()->unique()->safeEmail(),
+        'password' => 'password',
+        'role' => $role->value,
+        'is_active' => true,
+        'permissions' => $permissions ?? $role->permissionValues(),
+    ]);
 }

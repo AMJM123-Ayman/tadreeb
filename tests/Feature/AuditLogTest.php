@@ -7,20 +7,8 @@ use App\Models\AuditLog;
 use App\Models\User;
 use Livewire\Livewire;
 
-function auditStaff(RolePreset $role): User
-{
-    return app(SaveUser::class)->handle([
-        'name' => fake()->name(),
-        'email' => fake()->unique()->safeEmail(),
-        'password' => 'password',
-        'role' => $role->value,
-        'is_active' => true,
-        'permissions' => $role->permissionValues(),
-    ]);
-}
-
 it('records the old and new value of a changed field', function () {
-    $admin = auditStaff(RolePreset::Admin);
+    $admin = staff(RolePreset::Admin);
     $this->actingAs($admin);
 
     $user = User::factory()->create(['name' => 'Old Name']);
@@ -74,8 +62,8 @@ it('records login and logout', function () {
 });
 
 it('records permission changes on a staff account', function () {
-    $this->actingAs(auditStaff(RolePreset::Admin));
-    $trainer = auditStaff(RolePreset::Trainer);
+    $this->actingAs(staff(RolePreset::Admin));
+    $trainer = staff(RolePreset::Trainer);
 
     app(SaveUser::class)->handle([
         'name' => $trainer->name,
@@ -92,17 +80,17 @@ it('records permission changes on a staff account', function () {
 });
 
 it('lets only users with audit.view open the log', function () {
-    $this->actingAs(auditStaff(RolePreset::Registrar))
+    $this->actingAs(staff(RolePreset::Registrar))
         ->get(route('audit.index'))
         ->assertForbidden();
 
-    $this->actingAs(auditStaff(RolePreset::Admin))
+    $this->actingAs(staff(RolePreset::Admin))
         ->get(route('audit.index'))
         ->assertOk();
 });
 
 it('filters the log by user', function () {
-    $admin = auditStaff(RolePreset::Admin);
+    $admin = staff(RolePreset::Admin);
     $other = User::factory()->create(['name' => 'Someone Else']);
 
     $this->actingAs($admin);
@@ -119,7 +107,7 @@ it('filters the log by user', function () {
 });
 
 it('has no way to change or delete a row', function () {
-    $admin = auditStaff(RolePreset::Admin);
+    $admin = staff(RolePreset::Admin);
     $row = AuditLog::first();
 
     expect($admin->can('update', $row))->toBeFalse()

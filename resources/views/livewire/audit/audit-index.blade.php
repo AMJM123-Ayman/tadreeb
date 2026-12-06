@@ -39,7 +39,7 @@
             @forelse ($this->logs as $log)
                 <flux:table.row :key="$log->id">
                     <flux:table.cell class="tabular-nums">{{ $log->created_at->translatedFormat('Y-m-d H:i') }}</flux:table.cell>
-                    <flux:table.cell>{{ $log->user?->name ?? __('System') }}</flux:table.cell>
+                    <flux:table.cell>{{ $log->user?->name ?? __('Automatic') }}</flux:table.cell>
                     <flux:table.cell>
                         <flux:badge size="sm" inset="top bottom">{{ __('audit.'.$log->action) }}</flux:badge>
                     </flux:table.cell>

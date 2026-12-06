@@ -1,23 +1,10 @@
 <?php
 
-use App\Actions\Users\SaveUser;
 use App\Enums\Permission;
 use App\Enums\RolePreset;
 use App\Livewire\Users\UserForm;
 use App\Models\User;
 use Livewire\Livewire;
-
-function staff(RolePreset $role, ?array $permissions = null): User
-{
-    return app(SaveUser::class)->handle([
-        'name' => fake()->name(),
-        'email' => fake()->unique()->safeEmail(),
-        'password' => 'password',
-        'role' => $role->value,
-        'is_active' => true,
-        'permissions' => $permissions ?? array_map(fn (Permission $p) => $p->value, $role->permissions()),
-    ]);
-}
 
 it('gives a new registrar the registrar preset', function () {
     $registrar = staff(RolePreset::Registrar);

@@ -1,25 +1,11 @@
 <?php
 
-use App\Actions\Users\SaveUser;
 use App\Enums\RolePreset;
 use App\Livewire\Settings\InstituteSettings;
-use App\Models\User;
 use App\Support\Settings;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
-
-function settingsStaff(RolePreset $role): User
-{
-    return app(SaveUser::class)->handle([
-        'name' => fake()->name(),
-        'email' => fake()->unique()->safeEmail(),
-        'password' => 'password',
-        'role' => $role->value,
-        'is_active' => true,
-        'permissions' => $role->permissionValues(),
-    ]);
-}
 
 it('falls back to defaults before anything is saved', function () {
     expect(Settings::get('currency'))->toBe('EGP')
@@ -28,7 +14,7 @@ it('falls back to defaults before anything is saved', function () {
 });
 
 it('saves the currency and threshold', function () {
-    $this->actingAs(settingsStaff(RolePreset::Admin));
+    $this->actingAs(staff(RolePreset::Admin));
 
     Livewire::test(InstituteSettings::class)
         ->set('name', 'معهد النور للتدريب')
@@ -44,7 +30,7 @@ it('saves the currency and threshold', function () {
 });
 
 it('rejects a threshold outside 0 to 100 and an unknown currency', function () {
-    $this->actingAs(settingsStaff(RolePreset::Admin));
+    $this->actingAs(staff(RolePreset::Admin));
 
     Livewire::test(InstituteSettings::class)
         ->set('name', 'معهد')
@@ -69,11 +55,11 @@ it('uses the english institute name only when it is filled', function () {
 });
 
 it('refuses settings to a user without settings.update', function () {
-    $this->actingAs(settingsStaff(RolePreset::Registrar))
+    $this->actingAs(staff(RolePreset::Registrar))
         ->get(route('institute.settings'))
         ->assertForbidden();
 
-    $viewer = settingsStaff(RolePreset::Registrar);
+    $viewer = staff(RolePreset::Registrar);
     $viewer->givePermissionTo('settings.view');
     $this->actingAs($viewer);
 
@@ -87,7 +73,7 @@ it('refuses settings to a user without settings.update', function () {
 
 it('rejects a logo that is not an image', function () {
     Storage::fake('local');
-    $this->actingAs(settingsStaff(RolePreset::Admin));
+    $this->actingAs(staff(RolePreset::Admin));
 
     Livewire::test(InstituteSettings::class)
         ->set('name', 'معهد')
@@ -100,7 +86,7 @@ it('rejects a logo that is not an image', function () {
 
 it('stores a logo privately and serves it only to signed-in staff', function () {
     Storage::fake('local');
-    $this->actingAs(settingsStaff(RolePreset::Admin));
+    $this->actingAs(staff(RolePreset::Admin));
 
     Livewire::test(InstituteSettings::class)
         ->set('name', 'معهد')
