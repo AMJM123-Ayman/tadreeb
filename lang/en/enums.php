@@ -16,4 +16,23 @@ return [
         'held' => 'Held',
         'cancelled' => 'Cancelled',
     ],
+    'application_status' => [
+        'new' => 'New',
+        'contacted' => 'Contacted',
+        'accepted' => 'Accepted',
+        'rejected' => 'Rejected',
+    ],
+    'application_source' => [
+        'walk_in' => 'Walked in',
+        'phone' => 'Phone call',
+        'facebook' => 'Facebook',
+        'whatsapp' => 'WhatsApp',
+        'referral' => 'Referred by someone',
+        'other' => 'Other',
+    ],
+    'enrollment_status' => [
+        'active' => 'Enrolled',
+        'withdrawn' => 'Withdrawn',
+        'completed' => 'Completed',
+    ],
 ];

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CourseStatus;
 use App\Enums\CourseType;
+use App\Enums\EnrollmentStatus;
 use App\Enums\SessionStatus;
 use App\Models\Concerns\Audited;
 use App\Models\Concerns\HasBilingualName;
@@ -65,6 +66,16 @@ class Course extends Model
     public function sessions(): HasMany
     {
         return $this->hasMany(CourseSession::class);
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
+    public function activeEnrollmentsCount(): int
+    {
+        return $this->enrollments()->where('status', EnrollmentStatus::Active)->count();
     }
 
     /**

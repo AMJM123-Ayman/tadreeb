@@ -7,4 +7,8 @@ return [
     'Trainer' => 'Trainer',
     'Course' => 'Course',
     'CourseSession' => 'Session',
+    'Student' => 'Student',
+    'Application' => 'Application',
+    'Enrollment' => 'Enrollment',
+    'Due' => 'Due',
 ];

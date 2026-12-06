@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\LocaleController;
+use App\Livewire\Admissions\ApplicationIndex;
+use App\Livewire\Admissions\ApplicationShow;
 use App\Livewire\Audit\AuditIndex;
 use App\Livewire\Courses\CourseForm;
 use App\Livewire\Courses\CourseIndex;
@@ -9,6 +11,9 @@ use App\Livewire\Rooms\RoomForm;
 use App\Livewire\Rooms\RoomIndex;
 use App\Livewire\Schedule\WeeklyRoomSchedule;
 use App\Livewire\Settings\InstituteSettings;
+use App\Livewire\Students\StudentForm;
+use App\Livewire\Students\StudentIndex;
+use App\Livewire\Students\StudentShow;
 use App\Livewire\Trainers\TrainerForm;
 use App\Livewire\Trainers\TrainerIndex;
 use App\Livewire\Users\UserForm;
@@ -21,6 +26,14 @@ Route::middleware(['auth'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
     Route::post('locale', [LocaleController::class, 'update'])->name('locale.update');
     Route::get('branding/logo', [BrandingController::class, 'logo'])->name('branding.logo');
+
+    Route::livewire('applications', ApplicationIndex::class)->name('applications.index');
+    Route::livewire('applications/{application}', ApplicationShow::class)->name('applications.show');
+
+    Route::livewire('students', StudentIndex::class)->name('students.index');
+    Route::livewire('students/create', StudentForm::class)->name('students.create');
+    Route::livewire('students/{student}', StudentShow::class)->name('students.show');
+    Route::livewire('students/{student}/edit', StudentForm::class)->name('students.edit');
 
     Route::livewire('courses', CourseIndex::class)->name('courses.index');
     Route::livewire('courses/create', CourseForm::class)->name('courses.create');
