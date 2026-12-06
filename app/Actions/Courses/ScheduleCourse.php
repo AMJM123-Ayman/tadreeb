@@ -45,11 +45,18 @@ class ScheduleCourse
             $course->slots()->delete();
             $course->slots()->createMany($data['slots']);
 
-            $today = CarbonImmutable::today();
+            $now = CarbonImmutable::now();
+            $today = $now->startOfDay();
 
+            // A session that has already started today stays, so its attendance can still be taken.
             $course->sessions()
-                ->whereDate('date', '>=', $today->toDateString())
                 ->where('status', SessionStatus::Scheduled)
+                ->whereDoesntHave('attendance')
+                ->where(fn ($query) => $query
+                    ->whereDate('date', '>', $today->toDateString())
+                    ->orWhere(fn ($query) => $query
+                        ->whereDate('date', $today->toDateString())
+                        ->where('starts_at', '>', $now->format('H:i'))))
                 ->delete();
 
             if ($course->status === CourseStatus::Cancelled) {
@@ -62,11 +69,19 @@ class ScheduleCourse
                 ->get()
                 ->map(fn ($s) => $s->date->toDateString().' '.$s->starts_at)
                 ->all();
+            $startedToday = $course->sessions()
+                ->whereDate('date', $today->toDateString())
+                ->where('starts_at', '<=', $now->format('H:i'))
+                ->exists();
 
             $planned = $this->planner->plan($from, CarbonImmutable::parse($data['ends_on']), $data['slots']);
 
             foreach ($planned as $session) {
                 if (in_array($session['date']->toDateString().' '.$session['starts_at'], $kept, true)) {
+                    continue;
+                }
+
+                if ($session['date']->isSameDay($today) && ($startedToday || $session['starts_at'] <= $now->format('H:i'))) {
                     continue;
                 }
 

@@ -1,15 +1,20 @@
 <?php
 
 use App\Actions\Courses\ScheduleCourse;
+use App\Actions\Enrollments\EnrollStudent;
 use App\Enums\RolePreset;
 use App\Enums\SessionStatus;
 use App\Exceptions\ScheduleClash;
 use App\Livewire\Courses\CourseForm;
+use App\Models\Attendance;
 use App\Models\Course;
 use App\Models\CourseSession;
 use App\Models\Room;
+use App\Models\Student;
 use App\Models\Trainer;
+use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\QueryException;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -103,6 +108,48 @@ it('only regenerates future sessions when the pattern changes', function () {
     $course->refresh();
     expect($course->sessions()->whereIn('id', $pastIds)->count())->toBe(count($pastIds))
         ->and($course->sessions()->where('date', '>=', '2027-01-01')->pluck('starts_at')->unique()->all())->toBe(['10:00']);
+});
+
+it('keeps a session that already started today when the pattern changes', function () {
+    $data = courseData(Room::factory()->create(), Trainer::factory()->create(), sunday('10:00', '12:00'));
+
+    CarbonImmutable::setTestNow('2026-12-01 09:00');
+    $course = app(ScheduleCourse::class)->handle($data);
+    $morning = $course->sessions()->whereDate('date', '2027-01-03')->sole();
+
+    CarbonImmutable::setTestNow('2027-01-03 15:00');
+    app(ScheduleCourse::class)->handle([...$data, 'slots' => sunday('18:00', '20:00')], $course);
+
+    expect(CourseSession::find($morning->id))->not->toBeNull()
+        ->and($course->sessions()->whereDate('date', '2027-01-03')->count())->toBe(1)
+        ->and($course->sessions()->whereDate('date', '2027-01-10')->value('starts_at'))->toBe('18:00');
+});
+
+it('moves a session later today that has not started yet', function () {
+    $data = courseData(Room::factory()->create(), Trainer::factory()->create(), sunday('18:00', '20:00'));
+
+    CarbonImmutable::setTestNow('2026-12-01 09:00');
+    $course = app(ScheduleCourse::class)->handle($data);
+
+    CarbonImmutable::setTestNow('2027-01-03 15:00');
+    app(ScheduleCourse::class)->handle([...$data, 'slots' => sunday('19:00', '21:00')], $course);
+
+    expect($course->sessions()->whereDate('date', '2027-01-03')->pluck('starts_at')->all())->toBe(['19:00']);
+});
+
+it('refuses to delete a session that has attendance', function () {
+    $course = app(ScheduleCourse::class)->handle(courseData(Room::factory()->create(), Trainer::factory()->create(), sunday('18:00', '20:00')));
+    $enrollment = app(EnrollStudent::class)->handle(Student::factory()->create(), $course);
+    $session = $course->sessions()->first();
+    Attendance::create([
+        'course_session_id' => $session->id,
+        'enrollment_id' => $enrollment->id,
+        'status' => 'present',
+        'marked_by' => User::factory()->create()->id,
+        'marked_at' => now(),
+    ]);
+
+    expect(fn () => $session->delete())->toThrow(QueryException::class);
 });
 
 it('does not clash a course with its own old sessions when it is edited', function () {
