@@ -2,6 +2,7 @@
 
 namespace App\Actions\Finance;
 
+use App\Models\PaymentVoucher;
 use App\Models\ReceiptVoucher;
 use App\Models\User;
 use App\Support\Audit;
@@ -16,7 +17,7 @@ class CancelVoucher
      * Vouchers are never deleted. A wrong one is marked cancelled with a
      * reason, stays on screen and drops out of every total.
      */
-    public function handle(ReceiptVoucher $voucher, string $reason, User $by): void
+    public function handle(ReceiptVoucher|PaymentVoucher $voucher, string $reason, User $by): void
     {
         $reason = trim($reason);
 

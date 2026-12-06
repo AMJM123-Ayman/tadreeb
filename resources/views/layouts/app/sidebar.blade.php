@@ -60,6 +60,14 @@
                     </flux:sidebar.group>
                 @endcanany
 
+                @can('finance.view')
+                    <flux:sidebar.group :heading="__('Finance')" class="grid">
+                        <flux:sidebar.item icon="receipt-percent" :href="route('expenses.index')" :current="request()->routeIs('expenses.*', 'expense-categories.*')" wire:navigate>
+                            {{ __('Expenses') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
+
                 @canany(['users.view', 'audit.view', 'settings.view'])
                     <flux:sidebar.group :heading="__('Administration')" class="grid">
                         @can('viewAny', App\Models\User::class)

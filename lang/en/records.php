@@ -12,4 +12,6 @@ return [
     'Enrollment' => 'Enrollment',
     'Due' => 'Due',
     'ReceiptVoucher' => 'Receipt',
+    'PaymentVoucher' => 'Expense voucher',
+    'ExpenseCategory' => 'Expense category',
 ];

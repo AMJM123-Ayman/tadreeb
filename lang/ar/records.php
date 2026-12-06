@@ -12,4 +12,6 @@ return [
     'Enrollment' => 'تسجيل',
     'Due' => 'مستحق',
     'ReceiptVoucher' => 'سند قبض',
+    'PaymentVoucher' => 'سند صرف',
+    'ExpenseCategory' => 'بند مصروفات',
 ];

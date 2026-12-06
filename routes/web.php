@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BrandingController;
+use App\Http\Controllers\ExpenseAttachmentController;
 use App\Http\Controllers\LocaleController;
 use App\Livewire\Admissions\ApplicationIndex;
 use App\Livewire\Admissions\ApplicationShow;
@@ -11,6 +12,9 @@ use App\Livewire\Attendance\TodaySessions;
 use App\Livewire\Audit\AuditIndex;
 use App\Livewire\Courses\CourseForm;
 use App\Livewire\Courses\CourseIndex;
+use App\Livewire\Finance\ExpenseCategories;
+use App\Livewire\Finance\ExpenseForm;
+use App\Livewire\Finance\ExpenseIndex;
 use App\Livewire\Finance\RecordPaymentForm;
 use App\Livewire\Finance\StudentDues;
 use App\Livewire\Rooms\RoomForm;
@@ -45,6 +49,11 @@ Route::middleware(['auth'])->group(function () {
 
     Route::livewire('students/{student}/dues', StudentDues::class)->name('students.dues');
     Route::livewire('dues/{due}/pay', RecordPaymentForm::class)->name('dues.pay');
+
+    Route::livewire('expenses', ExpenseIndex::class)->name('expenses.index');
+    Route::livewire('expenses/create', ExpenseForm::class)->name('expenses.create');
+    Route::get('expenses/{voucher}/invoice', [ExpenseAttachmentController::class, 'show'])->name('expenses.attachment');
+    Route::livewire('expense-categories', ExpenseCategories::class)->name('expense-categories.index');
 
     Route::livewire('attendance', TodaySessions::class)->name('attendance.today');
     Route::livewire('attendance/sessions/{session}', TakeAttendance::class)->name('attendance.take');

@@ -4,8 +4,8 @@ namespace App\Models;
 
 use App\Enums\PaymentMethod;
 use App\Models\Concerns\Audited;
+use App\Models\Concerns\Cancellable;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ReceiptVoucher extends Model
 {
-    use Audited;
+    use Audited, Cancellable;
 
     protected $fillable = ['number', 'due_id', 'student_id', 'amount', 'method', 'paid_on', 'received_by'];
 
@@ -36,19 +36,6 @@ class ReceiptVoucher extends Model
             'paid_on' => 'immutable_date',
             'cancelled_at' => 'immutable_datetime',
         ];
-    }
-
-    public function isCancelled(): bool
-    {
-        return $this->cancelled_at !== null;
-    }
-
-    /**
-     * @param  Builder<ReceiptVoucher>  $query
-     */
-    public function scopeValid(Builder $query): void
-    {
-        $query->whereNull('cancelled_at');
     }
 
     public function due(): BelongsTo
@@ -64,10 +51,5 @@ class ReceiptVoucher extends Model
     public function receiver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'received_by');
-    }
-
-    public function canceller(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'cancelled_by');
     }
 }
