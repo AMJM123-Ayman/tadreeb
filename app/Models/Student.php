@@ -51,6 +51,11 @@ class Student extends Model
         return $this->hasMany(Enrollment::class);
     }
 
+    public function receipts(): HasMany
+    {
+        return $this->hasMany(ReceiptVoucher::class);
+    }
+
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);

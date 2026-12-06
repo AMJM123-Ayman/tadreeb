@@ -8,11 +8,17 @@
         </div>
 
         <div class="flex gap-2">
+            @can('finance.view')
+                <flux:button icon="banknotes" :href="route('students.dues', $student)" wire:navigate>{{ __('Dues and payments') }}</flux:button>
+            @endcan
             @can('attendance.view')
                 <flux:button icon="check-circle" :href="route('students.attendance', $student)" wire:navigate>{{ __('Attendance') }}</flux:button>
             @endcan
             @can('update', $student)
                 <flux:button icon="pencil-square" :href="route('students.edit', $student)" wire:navigate>{{ __('Edit') }}</flux:button>
+            @endcan
+            @can('delete', $student)
+                <flux:button icon="trash" variant="ghost" wire:click="delete" wire:confirm="{{ __('Delete this student? A student with payments can only be deactivated.') }}" :aria-label="__('Delete')" />
             @endcan
         </div>
     </div>
@@ -67,10 +73,11 @@
                     </div>
 
                     @if ($showMoney && $enrollment->due)
-                        <div class="grid grid-cols-3 gap-3 text-sm">
+                        <div class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                             <div><div class="text-zinc-500">{{ __('Fee') }}</div><div class="tabular-nums">{{ App\Support\Money::format($enrollment->due->amount) }}</div></div>
                             <div><div class="text-zinc-500">{{ __('Discount') }}</div><div class="tabular-nums">{{ App\Support\Money::format($enrollment->due->discount) }}</div></div>
-                            <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="font-medium tabular-nums">{{ App\Support\Money::format($enrollment->due->net_amount) }}</div></div>
+                            <div><div class="text-zinc-500">{{ __('To pay') }}</div><div class="tabular-nums">{{ App\Support\Money::format($enrollment->due->net_amount) }}</div></div>
+                            <div><div class="text-zinc-500">{{ __('Balance') }}</div><div class="font-medium tabular-nums">{{ App\Support\Money::format($enrollment->due->balance()) }}</div></div>
                         </div>
 
                         <flux:table>

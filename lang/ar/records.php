@@ -11,4 +11,5 @@ return [
     'Application' => 'طلب التحاق',
     'Enrollment' => 'تسجيل',
     'Due' => 'مستحق',
+    'ReceiptVoucher' => 'سند قبض',
 ];

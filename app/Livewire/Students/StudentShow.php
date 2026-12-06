@@ -4,10 +4,12 @@ namespace App\Livewire\Students;
 
 use App\Actions\Enrollments\EnrollStudent;
 use App\Actions\Enrollments\WithdrawEnrollment;
+use App\Actions\Students\DeleteStudent;
 use App\Exceptions\EnrollmentRefused;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Student;
+use DomainException;
 use Flux\Flux;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
@@ -68,6 +70,22 @@ class StudentShow extends Component
 
         unset($this->openCourses);
         Flux::toast(text: __('Student withdrawn from the course.'));
+    }
+
+    public function delete(DeleteStudent $delete): void
+    {
+        $this->authorize('delete', $this->student);
+
+        try {
+            $delete->handle($this->student);
+        } catch (DomainException) {
+            Flux::toast(variant: 'danger', text: __('This student has payments on record, so they can only be deactivated.'));
+
+            return;
+        }
+
+        Flux::toast(text: __('Student deleted.'));
+        $this->redirectRoute('students.index', navigate: true);
     }
 
     public function render()

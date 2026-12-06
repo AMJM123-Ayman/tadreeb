@@ -11,4 +11,5 @@ return [
     'Application' => 'Application',
     'Enrollment' => 'Enrollment',
     'Due' => 'Due',
+    'ReceiptVoucher' => 'Receipt',
 ];

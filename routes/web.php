@@ -11,6 +11,8 @@ use App\Livewire\Attendance\TodaySessions;
 use App\Livewire\Audit\AuditIndex;
 use App\Livewire\Courses\CourseForm;
 use App\Livewire\Courses\CourseIndex;
+use App\Livewire\Finance\RecordPaymentForm;
+use App\Livewire\Finance\StudentDues;
 use App\Livewire\Rooms\RoomForm;
 use App\Livewire\Rooms\RoomIndex;
 use App\Livewire\Schedule\WeeklyRoomSchedule;
@@ -40,6 +42,9 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('students/{student}/edit', StudentForm::class)->name('students.edit');
 
     Route::livewire('students/{student}/attendance', StudentAttendanceReport::class)->name('students.attendance');
+
+    Route::livewire('students/{student}/dues', StudentDues::class)->name('students.dues');
+    Route::livewire('dues/{due}/pay', RecordPaymentForm::class)->name('dues.pay');
 
     Route::livewire('attendance', TodaySessions::class)->name('attendance.today');
     Route::livewire('attendance/sessions/{session}', TakeAttendance::class)->name('attendance.take');

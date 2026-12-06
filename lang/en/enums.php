@@ -41,4 +41,10 @@ return [
         'absent' => 'Absent',
         'excused' => 'Excused',
     ],
+    'payment_method' => [
+        'cash' => 'Cash',
+        'bank_transfer' => 'Bank transfer',
+        'card' => 'Card',
+        'wallet' => 'Mobile wallet',
+    ],
 ];

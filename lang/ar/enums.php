@@ -41,4 +41,10 @@ return [
         'absent' => 'غائب',
         'excused' => 'بعذر',
     ],
+    'payment_method' => [
+        'cash' => 'نقدًا',
+        'bank_transfer' => 'تحويل بنكي',
+        'card' => 'بطاقة',
+        'wallet' => 'محفظة إلكترونية',
+    ],
 ];
