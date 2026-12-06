@@ -3,6 +3,7 @@
 use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\ExpenseAttachmentController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\ReportPdfController;
 use App\Http\Controllers\VoucherPdfController;
 use App\Livewire\Admissions\ApplicationIndex;
 use App\Livewire\Admissions\ApplicationShow;
@@ -18,6 +19,7 @@ use App\Livewire\Finance\ExpenseForm;
 use App\Livewire\Finance\ExpenseIndex;
 use App\Livewire\Finance\RecordPaymentForm;
 use App\Livewire\Finance\StudentDues;
+use App\Livewire\Reports\FinanceReports;
 use App\Livewire\Rooms\RoomForm;
 use App\Livewire\Rooms\RoomIndex;
 use App\Livewire\Schedule\WeeklyRoomSchedule;
@@ -57,6 +59,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('expenses/{voucher}/pdf', [VoucherPdfController::class, 'payment'])->name('expenses.pdf');
     Route::get('receipts/{receipt}/pdf', [VoucherPdfController::class, 'receipt'])->name('receipts.pdf');
     Route::livewire('expense-categories', ExpenseCategories::class)->name('expense-categories.index');
+
+    Route::livewire('reports/finance', FinanceReports::class)->name('reports.finance');
+    Route::get('reports/finance/pdf', [ReportPdfController::class, 'monthly'])->name('reports.finance.pdf');
 
     Route::livewire('attendance', TodaySessions::class)->name('attendance.today');
     Route::livewire('attendance/sessions/{session}', TakeAttendance::class)->name('attendance.take');

@@ -60,13 +60,20 @@
                     </flux:sidebar.group>
                 @endcanany
 
-                @can('finance.view')
+                @canany(['finance.view', 'finance.reports'])
                     <flux:sidebar.group :heading="__('Finance')" class="grid">
-                        <flux:sidebar.item icon="receipt-percent" :href="route('expenses.index')" :current="request()->routeIs('expenses.*', 'expense-categories.*')" wire:navigate>
-                            {{ __('Expenses') }}
-                        </flux:sidebar.item>
+                        @can('finance.view')
+                            <flux:sidebar.item icon="receipt-percent" :href="route('expenses.index')" :current="request()->routeIs('expenses.*', 'expense-categories.*')" wire:navigate>
+                                {{ __('Expenses') }}
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('finance.reports')
+                            <flux:sidebar.item icon="chart-bar" :href="route('reports.finance')" :current="request()->routeIs('reports.finance*')" wire:navigate>
+                                {{ __('Finance reports') }}
+                            </flux:sidebar.item>
+                        @endcan
                     </flux:sidebar.group>
-                @endcan
+                @endcanany
 
                 @canany(['users.view', 'audit.view', 'settings.view'])
                     <flux:sidebar.group :heading="__('Administration')" class="grid">

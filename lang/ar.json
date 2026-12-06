@@ -371,5 +371,18 @@
     "Recorded by": "سجّله",
     "Accountant signature": "توقيع المحاسب",
     "Student signature": "توقيع الطالب",
-    "Print": "طباعة"
+    "Print": "طباعة",
+    "Finance reports": "التقارير المالية",
+    "Cancelled vouchers are not counted.": "السندات الملغاة غير محسوبة.",
+    "Income": "الإيرادات",
+    "Net": "الصافي",
+    "Expenses by category": "المصروفات حسب البند",
+    "Collected per course": "المحصّل حسب الدورة",
+    "Nothing collected in this month.": "لم يُحصَّل شيء في هذا الشهر.",
+    "Outstanding dues": "المستحقات غير المسددة",
+    "Overdue only": "المتأخرة فقط",
+    "Overdue": "المتأخر",
+    "Nothing is owed.": "لا توجد مبالغ مستحقة.",
+    "Finance report for :month": "التقرير المالي لشهر :month",
+    "Printed on :date": "طُبع في :date"
 }
